@@ -211,11 +211,7 @@
     }
   ],
   "portfolio_section": {
-    "heading_line1": "Смотри то,",
-    "heading_line2": "что нужно",
     "enabled": true,
-    "heading_accent": "тебе",
-    "eyebrow": "Портфолио ",
     "background": {
       "color": "#f3f1e8",
       "image": "",
@@ -225,6 +221,10 @@
     },
     "muted_color": "#637068",
     "text_color": "#0b1711",
+    "heading_line1": "Смотри то,",
+    "heading_line2": "что нужно",
+    "heading_accent": "тебе",
+    "eyebrow": "Портфолио ",
     "all_label": "Все работы",
     "lead": "Выбери тип съёмки — ниже останутся только подходящие работы"
   },
@@ -232,7 +232,8 @@
     "event": "Мероприятия",
     "wedding": "Свадьбы",
     "business": "Бизнес",
-    "portrait": "Студийное фото"
+    "portrait": "Студийное фото",
+    "video": "Видео"
   },
   "portfolio": [
     {
@@ -242,7 +243,9 @@
       "alt": "Свадебная репортажная съёмка",
       "size": "wide",
       "enabled": true,
-      "object_position": "center center"
+      "object_position": "center center",
+      "gallery_id": "wedding",
+      "gallery_photos": []
     },
     {
       "title": "Концертная съёмка",
@@ -251,7 +254,9 @@
       "alt": "Концертная съёмка",
       "size": "tall",
       "enabled": true,
-      "object_position": "center center"
+      "object_position": "center center",
+      "gallery_id": "concert",
+      "gallery_photos": []
     },
     {
       "title": "Студийный портрет",
@@ -260,7 +265,9 @@
       "alt": "Студийный портрет",
       "size": "normal",
       "enabled": true,
-      "object_position": "center center"
+      "object_position": "center center",
+      "gallery_id": "studio",
+      "gallery_photos": []
     },
     {
       "title": "Городская фотография",
@@ -269,7 +276,9 @@
       "alt": "Городская фотография",
       "size": "normal",
       "enabled": true,
-      "object_position": "center center"
+      "object_position": "center center",
+      "gallery_id": "city",
+      "gallery_photos": []
     },
     {
       "title": "Детская фотосессия",
@@ -278,7 +287,9 @@
       "alt": "Детская фотосессия",
       "size": "wide",
       "enabled": true,
-      "object_position": "center center"
+      "object_position": "center center",
+      "gallery_id": "kids",
+      "gallery_photos": []
     },
     {
       "title": "Мероприятия и праздники",
@@ -287,7 +298,9 @@
       "alt": "Мероприятия и праздники",
       "size": "normal",
       "enabled": true,
-      "object_position": "center center"
+      "object_position": "center center",
+      "gallery_id": "events",
+      "gallery_photos": []
     },
     {
       "title": "Семейная съёмка и крещение",
@@ -296,7 +309,9 @@
       "alt": "Семейная съёмка и крещение",
       "size": "tall",
       "enabled": true,
-      "object_position": "center center"
+      "object_position": "center center",
+      "gallery_id": "family",
+      "gallery_photos": []
     },
     {
       "title": "Личные портреты",
@@ -305,17 +320,24 @@
       "alt": "Творческий портрет",
       "size": "normal",
       "enabled": true,
-      "object_position": "center center"
+      "object_position": "center center",
+      "gallery_id": "portraits",
+      "gallery_photos": []
+    },
+    {
+      "title": "Видеосъёмка",
+      "category": "video",
+      "image": "assets/gallery-video-cover.svg",
+      "alt": "Видеоработы СОК Медиа",
+      "size": "normal",
+      "enabled": true,
+      "object_position": "center center",
+      "gallery_id": "video",
+      "gallery_videos": []
     }
   ],
   "team_section": {
-    "heading_line1": "Наша",
-    "heading_line2": "команда",
     "enabled": true,
-    "prev_label": "Предыдущие карточки",
-    "next_label": "Следующие карточки",
-    "eyebrow": "Люди за кадром",
-    "swipe_left": "DRAG / SWIPE",
     "background": {
       "color": "#f3f1e8",
       "image": "",
@@ -325,6 +347,12 @@
     },
     "muted_color": "#637068",
     "text_color": "#0b1711",
+    "heading_line1": "Наша",
+    "heading_line2": "команда",
+    "prev_label": "Предыдущие карточки",
+    "next_label": "Следующие карточки",
+    "eyebrow": "Люди за кадром",
+    "swipe_left": "DRAG / SWIPE",
     "swipe_right": "Листай карточки",
     "lead": "Фотографы и видеографы, которые отвечают за кадр, атмосферу и итоговый материал"
   },
@@ -387,11 +415,7 @@
     }
   ],
   "process_section": {
-    "heading_line1": "От сообщения",
-    "heading_line2": "до готового",
     "enabled": true,
-    "heading_accent": "материала",
-    "eyebrow": "Как всё происходит",
     "background": {
       "color": "#fbfaf5",
       "image": "",
@@ -401,6 +425,10 @@
     },
     "muted_color": "#637068",
     "text_color": "#0b1711",
+    "heading_line1": "От сообщения",
+    "heading_line2": "до готового",
+    "heading_accent": "материала",
+    "eyebrow": "Как всё происходит",
     "lead": ""
   },
   "process": [
@@ -426,11 +454,7 @@
     }
   ],
   "prices_section": {
-    "heading_line1": "Сочная цена.",
-    "heading_line2": "Без сюрпризов.",
     "enabled": true,
-    "unit": "час",
-    "eyebrow": "Стоимость",
     "background": {
       "color": "#f3f1e8",
       "image": "",
@@ -439,8 +463,12 @@
       "size": "cover"
     },
     "muted_color": "#637068",
-    "currency": "₽",
     "text_color": "#0b1711",
+    "heading_line1": "Сочная цена.",
+    "heading_line2": "Без сюрпризов.",
+    "unit": "час",
+    "eyebrow": "Стоимость",
+    "currency": "₽",
     "lead": "+ В стоимость уже включены ретушь лучших фото и монтаж клипа или рилсов, а также размещение рекламных постов в наших соцсетях!"
   },
   "prices": [
@@ -528,8 +556,8 @@
       },
       {
         "label": "Авито",
-        "href": "https://www.avito.ru/cheboksary/predlozheniya_uslug/fotograf_i_videograf_na_vashe_meropriyatie_7356361458",
-        "value": "Дмитрий"
+        "value": "Дмитрий",
+        "href": "https://www.avito.ru/cheboksary/predlozheniya_uslug/fotograf_i_videograf_na_vashe_meropriyatie_7356361458"
       }
     ],
     "enabled": true,
