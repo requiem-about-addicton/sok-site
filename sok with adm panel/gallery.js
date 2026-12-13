@@ -53,6 +53,7 @@
       let media;
       if (/\.(mp4|webm|ogv|ogg)$/i.test(u.pathname)) { media = document.createElement('video'); media.src = u.href; media.controls = true; media.preload = 'none'; media.playsInline = true; const poster = safeUrl(v.poster); if (poster) media.poster = poster.href; media.setAttribute('aria-label',name); }
       else if (yt && /^[\w-]{11}$/.test(yt)) { media = document.createElement('iframe'); media.src = `https://www.youtube-nocookie.com/embed/${yt}`; media.title = name; media.loading = 'lazy'; media.allowFullscreen = true; media.allow = 'encrypted-media; picture-in-picture; fullscreen'; media.referrerPolicy = 'strict-origin-when-cross-origin'; }
+      else if (u.hostname === 'drive.google.com' && /^\/file\/d\/[\w-]+(?:\/view|\/preview)?\/?$/.test(u.pathname)) { const id = u.pathname.split('/')[3]; media = document.createElement('iframe'); media.src = 'https://drive.google.com/file/d/' + id + '/preview'; media.title = name; media.loading = 'lazy'; media.allowFullscreen = true; media.allow = 'autoplay; fullscreen; picture-in-picture'; }
       else { media = document.createElement('a'); media.className = 'gallery-video-link'; media.href = u.href; media.target = '_blank'; media.rel = 'noopener noreferrer'; media.textContent = 'Смотреть видео ↗'; }
       const cap = document.createElement('figcaption'); cap.textContent = name; figure.append(media,cap); grid.append(figure);
     });
