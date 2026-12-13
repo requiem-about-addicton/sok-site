@@ -505,7 +505,7 @@
       "size": "normal",
       "enabled": true,
       "gallery_id": "city",
-      "alt": "Городская фотография",
+      "alt": "Автомобильная съёмка",
       "object_position": "center center",
       "gallery_photos": [
         {
@@ -602,7 +602,7 @@
         }
       ],
       "title": "Коммерческая съёмка",
-      "image": "/assets/uploads/023-r9jjcrh-vqgxdeamxqng5bb8kb_d_527-ynclcdbtw5cbyqtj2zw-sms9p-j3wjwmkhzyszyzzec.webp",
+      "image": "/assets/uploads/sevas-img_7653.webp",
       "category": "business"
     },
     {
