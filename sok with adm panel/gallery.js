@@ -67,6 +67,30 @@
     const logo = image(site.logo,site.logo_alt || site.brand || 'СОК');
     if (logo) { logo.className = 'brand-logo'; logo.loading = 'eager'; logo.style.width = `${Number(site.logo_width)||90}px`; $('galleryBrand').replaceChildren(logo); }
   }
+  function setAlbumSEO(album) {
+    const setMeta = (key, value, property = false) => {
+      const attr = property ? 'property' : 'name';
+      let el = document.querySelector('meta[' + attr + '="' + key + '"]');
+      if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el); }
+      el.content = value;
+    };
+    if (!album) { setMeta('robots', 'noindex,follow'); return; }
+    const canonical = 'https://xn----8sbldqipn0a.xn--p1ai/' + urlFor(album.gallery_id);
+    const pageTitle = album.title + ' — СОК Медиа, Чебоксары';
+    const pageDescription = album.gallery_description || album.title + ': портфолио СОК Медиа в Чебоксарах. Примеры работ фотографа и видеографа.';
+    let link = document.querySelector('link[rel="canonical"]');
+    if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link); }
+    link.href = canonical;
+    document.title = pageTitle;
+    setMeta('description', pageDescription);
+    setMeta('og:title', pageTitle, true);
+    setMeta('og:description', pageDescription, true);
+    setMeta('og:url', canonical, true);
+    setMeta('twitter:title', pageTitle);
+    setMeta('twitter:description', pageDescription);
+    const cover = safeUrl(album.image);
+    if (cover) { const imageURL = cover.origin === location.origin ? 'https://xn----8sbldqipn0a.xn--p1ai' + cover.pathname : cover.href; setMeta('og:image', imageURL, true); setMeta('twitter:image', imageURL); }
+  }
   async function init() {
     $('galleryYear').textContent = new Date().getFullYear();
     try {
@@ -76,8 +100,9 @@
       const id = new URLSearchParams(location.search).get('album'); const album = albums.find(p => p.gallery_id === id);
       const nav = $('galleryCategories');
       albums.filter(p => p !== album).forEach(p => {const a = document.createElement('a'); a.href = urlFor(p.gallery_id); a.textContent = p.title; nav.append(a);}); nav.hidden = !nav.children.length;
+      setAlbumSEO(album);
       if (!album) {title.textContent = 'Галерея не найдена'; lead.textContent = 'Выберите другую категорию или вернитесь к портфолио.'; return;}
-      title.textContent = album.title; document.title = `${album.title} — СОК Медиа`;
+      title.textContent = album.title;
       if (album.category === 'video' || album.gallery_id === 'video') renderVideos(album); else renderPhotos(album);
     } catch (error) { console.error(error); title.textContent = 'Галерея недоступна'; lead.textContent = 'Не удалось загрузить работы. Попробуйте обновить страницу.'; }
   }
