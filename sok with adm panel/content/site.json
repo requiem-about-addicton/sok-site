@@ -16,7 +16,7 @@
         "prices",
         "contacts"
       ],
-      "cursor_glow": true,
+      "cursor_glow": false,
       "section_padding": 132,
       "hero_title_max": 142,
       "body_size": 16
@@ -74,9 +74,9 @@
   },
   "hero": {
     "enabled": true,
-    "scroll_label": "SCROLL",
-    "small_image": "/assets/uploads/3pihf3qt3pajldqaswgaadaaevsnbgizladcutkt1fkz4tjaexg_5u4fbuumluv60qctvqby01mfjbbbc0rzasxhja_bea.jpg",
-    "main_alt": "Пример событийной съёмки",
+    "scroll_label": "Дальше",
+    "small_image": "/assets/uploads/3pihf3qt3pajldqaswgaadaaevsnbgizladcutkt1fkz4tjaexg_5u4fbuumluv60qctvqby01mfjbbbc0rzasxhja_bea.webp",
+    "main_alt": "Молодожёны под фатой",
     "primary_href": "#portfolio",
     "secondary_label": "Посчитать стоимость",
     "eyebrow": "СОК Медиа",
@@ -95,8 +95,8 @@
       "VIDEO",
       "REELS"
     ],
-    "small_alt": "Пример портретной съёмки",
-    "main_image": "/assets/uploads/mushtybh_xkx8ot8f-hm26bfuqyvswjcds8qmwmokyv6tm7cfrvqu-cl1zdl0ynh7sao5xo2rngsfwf3umcactn3q-2tbw.jpg",
+    "small_alt": "Танцевальный дуэт на сцене",
+    "main_image": "/assets/uploads/dsc08236.webp",
     "secondary_href": "#prices",
     "primary_label": "Смотреть портфолио",
     "tags": [
@@ -113,10 +113,10 @@
       {
         "label": "#бизнес",
         "filter": "business",
-        "href": "#portfolio"
+        "href": "#contacts"
       },
       {
-        "label": "#СОК",
+        "label": "#портреты",
         "filter": "portrait",
         "href": "#portfolio"
       }
@@ -142,7 +142,7 @@
     "separator": "✦",
     "background_color": "#c6ff2f",
     "text_color": "#0b1711",
-    "speed_seconds": 28
+    "speed_seconds": 58
   },
   "services_section": {
     "enabled": true,
@@ -171,7 +171,7 @@
         "динамика"
       ],
       "enabled": true,
-      "link_label": "↗︎"
+      "link_label": "+"
     },
     {
       "title": "Свадьбы",
@@ -183,7 +183,7 @@
         "сюжет"
       ],
       "enabled": true,
-      "link_label": "↗︎"
+      "link_label": "+"
     },
     {
       "title": "Бизнес и бренды",
@@ -195,7 +195,7 @@
         "промо"
       ],
       "enabled": true,
-      "link_label": "↗︎"
+      "link_label": "+"
     },
     {
       "title": "Студийные фотосеты",
@@ -207,7 +207,7 @@
         "личность"
       ],
       "enabled": true,
-      "link_label": "↗︎"
+      "link_label": "+"
     }
   ],
   "portfolio_section": {
@@ -232,8 +232,9 @@
     "event": "Мероприятия",
     "wedding": "Свадьбы",
     "business": "Бизнес",
-    "portrait": "Студийное фото",
-    "video": "Видео"
+    "portrait": "Портреты",
+    "video": "Видео",
+    "other": "Другие работы"
   },
   "portfolio": [
     {
@@ -242,10 +243,23 @@
       "gallery_id": "wedding",
       "alt": "Свадебная репортажная съёмка",
       "object_position": "center center",
-      "gallery_photos": [],
+      "gallery_photos": [
+        {
+          "image": "/assets/uploads/dsc08236.jpg",
+          "alt": "Свадебная фотография"
+        },
+        {
+          "image": "/assets/uploads/8fkzmifanv853hrn__sx4zihzku_te3nuzcl21th1cve84glkyntnx1b-fngltplee1gnyx-ybtvzlco4rw5lbrk.jpg",
+          "alt": "Свадебная фотография"
+        },
+        {
+          "image": "/assets/uploads/photo_2026-09-26_15-46-36-2-.jpg",
+          "alt": "Свадебная фотография"
+        }
+      ],
       "title": "Свадебная фотография",
-      "image": "/assets/uploads/dsc08236.jpg",
-      "category": ""
+      "image": "/assets/uploads/dsc08236.webp",
+      "category": "wedding"
     },
     {
       "size": "tall",
@@ -253,10 +267,31 @@
       "gallery_id": "concert",
       "alt": "Концертная съёмка",
       "object_position": "center center",
-      "gallery_photos": [],
+      "gallery_photos": [
+        {
+          "image": "/assets/uploads/092-s24sb8pim5lbtoduykuthl3mpc6irmonps6hplyqr-sxvmqajbgsfuvo6jg9giugzabkrb5cq3x8.jpg",
+          "alt": "Концертная съёмка"
+        },
+        {
+          "image": "/assets/uploads/093-ispx2oj8wzb9ui63mmji3k_tbjayztw9lk8ogqyq3dvt1nv2czapwo8ygzoxd9nwdph067tgsxis.jpg",
+          "alt": "Концертная съёмка"
+        },
+        {
+          "image": "/assets/uploads/3pihf3qt3pajldqaswgaadaaevsnbgizladcutkt1fkz4tjaexg_5u4fbuumluv60qctvqby01mfjbbbc0rzasxhja_bea.jpg",
+          "alt": "Концертная съёмка"
+        },
+        {
+          "image": "/assets/uploads/3uyam_d7uykjr3mt-jzlsha15box3plfhedeh_hhhzpze-zop0mb3ilqbhd15jqvdvfql4oe6i8ozlqkoizyztmi.jpg",
+          "alt": "Концертная съёмка"
+        },
+        {
+          "image": "/assets/uploads/mushtybh_xkx8ot8f-hm26bfuqyvswjcds8qmwmokyv6tm7cfrvqu-cl1zdl0ynh7sao5xo2rngsfwf3umcactn3q-2tbw.jpg",
+          "alt": "Концертная съёмка"
+        }
+      ],
       "title": "Концертная съёмка",
-      "image": "/assets/uploads/092-s24sb8pim5lbtoduykuthl3mpc6irmonps6hplyqr-sxvmqajbgsfuvo6jg9giugzabkrb5cq3x8.jpg",
-      "category": ""
+      "image": "/assets/uploads/092-s24sb8pim5lbtoduykuthl3mpc6irmonps6hplyqr-sxvmqajbgsfuvo6jg9giugzabkrb5cq3x8.webp",
+      "category": "event"
     },
     {
       "size": "normal",
@@ -264,10 +299,19 @@
       "gallery_id": "studio",
       "alt": "Студийный портрет",
       "object_position": "center center",
-      "gallery_photos": [],
+      "gallery_photos": [
+        {
+          "image": "/assets/uploads/dsc07100.jpg",
+          "alt": "Студийный портрет"
+        },
+        {
+          "image": "/assets/uploads/kjdcavr5gaonak1yyxsvbsqitqdynqif5jwmtlpywnpl1d8o-9ad_47uzrrk5dlsnb_hgtnyewxj6jqjc9jvz8qdc0zm3q.jpg",
+          "alt": "Студийный портрет"
+        }
+      ],
       "title": "Студийный портрет",
-      "image": "/assets/uploads/dsc07100.jpg",
-      "category": ""
+      "image": "/assets/uploads/dsc07100.webp",
+      "category": "portrait"
     },
     {
       "size": "normal",
@@ -275,10 +319,15 @@
       "gallery_id": "city",
       "alt": "Городская фотография",
       "object_position": "center center",
-      "gallery_photos": [],
+      "gallery_photos": [
+        {
+          "image": "/assets/uploads/023-r9jjcrh-vqgxdeamxqng5bb8kb_d_527-ynclcdbtw5cbyqtj2zw-sms9p-j3wjwmkhzyszyzzec.jpg",
+          "alt": "Городская фотография"
+        }
+      ],
       "title": "Городская фотография",
-      "image": "/assets/uploads/023-r9jjcrh-vqgxdeamxqng5bb8kb_d_527-ynclcdbtw5cbyqtj2zw-sms9p-j3wjwmkhzyszyzzec.jpg",
-      "category": ""
+      "image": "/assets/uploads/023-r9jjcrh-vqgxdeamxqng5bb8kb_d_527-ynclcdbtw5cbyqtj2zw-sms9p-j3wjwmkhzyszyzzec.webp",
+      "category": "other"
     },
     {
       "size": "wide",
@@ -286,10 +335,15 @@
       "gallery_id": "kids",
       "alt": "Детская фотосессия",
       "object_position": "center center",
-      "gallery_photos": [],
+      "gallery_photos": [
+        {
+          "image": "/assets/uploads/320-hfs0cukkrcqhtxdxbqwmbpcz5gr2-nv0rk_ya8agsr-pgspm49bbncpnve-smssx28imizsywxx3.jpg",
+          "alt": "Детская фотосессия"
+        }
+      ],
       "title": "Детская фотосессия",
-      "image": "/assets/uploads/320-hfs0cukkrcqhtxdxbqwmbpcz5gr2-nv0rk_ya8agsr-pgspm49bbncpnve-smssx28imizsywxx3.jpg",
-      "category": ""
+      "image": "/assets/uploads/320-hfs0cukkrcqhtxdxbqwmbpcz5gr2-nv0rk_ya8agsr-pgspm49bbncpnve-smssx28imizsywxx3.webp",
+      "category": "portrait"
     },
     {
       "size": "normal",
@@ -297,10 +351,15 @@
       "gallery_id": "events",
       "alt": "Мероприятия и праздники",
       "object_position": "center center",
-      "gallery_photos": [],
+      "gallery_photos": [
+        {
+          "image": "/assets/uploads/ik4fdbrkj1xvw6lqxis2b2d0eiajrcevgjtizyafe4t9_-dbrca_osb67gw5t9fv0umry48wdbpg6adqbnvoux4k7jbova.jpg",
+          "alt": "Мероприятия и праздники"
+        }
+      ],
       "title": "Мероприятия и праздники",
-      "image": "/assets/uploads/ik4fdbrkj1xvw6lqxis2b2d0eiajrcevgjtizyafe4t9_-dbrca_osb67gw5t9fv0umry48wdbpg6adqbnvoux4k7jbova.jpg",
-      "category": ""
+      "image": "/assets/uploads/ik4fdbrkj1xvw6lqxis2b2d0eiajrcevgjtizyafe4t9_-dbrca_osb67gw5t9fv0umry48wdbpg6adqbnvoux4k7jbova.webp",
+      "category": "event"
     },
     {
       "size": "tall",
@@ -308,10 +367,23 @@
       "gallery_id": "family",
       "alt": "Семейная съёмка и крещение",
       "object_position": "center center",
-      "gallery_photos": [],
+      "gallery_photos": [
+        {
+          "image": "/assets/uploads/060-hwmswrn9j5-mfwjof9lxqplvgceci8vcc9wwv7ic-izh32pdtnwfz_tdoths5hmlpxbib8tgfafy.jpg",
+          "alt": "Семейная съёмка и крещение"
+        },
+        {
+          "image": "/assets/uploads/ertqx3crnucradm8cjfyul2xti2hd0cnwrrlhazzmuv4n7irf50opm3ytkek_oxj6phjzubilbus3dvufil5ujbg.jpg",
+          "alt": "Семейная съёмка и крещение"
+        },
+        {
+          "image": "/assets/uploads/vtmu_l6tp_q4rrzdrjvqa-t5obz7rtvra52f_i5o7ut0wmsyw5zqgaxjne4d-ctwckppf_8wycfdlk0iezh955jcpfji4w.jpg",
+          "alt": "Семейная съёмка и крещение"
+        }
+      ],
       "title": "Семейная съёмка и крещение",
-      "image": "/assets/uploads/060-hwmswrn9j5-mfwjof9lxqplvgceci8vcc9wwv7ic-izh32pdtnwfz_tdoths5hmlpxbib8tgfafy.jpg",
-      "category": ""
+      "image": "/assets/uploads/060-hwmswrn9j5-mfwjof9lxqplvgceci8vcc9wwv7ic-izh32pdtnwfz_tdoths5hmlpxbib8tgfafy.webp",
+      "category": "other"
     },
     {
       "size": "normal",
@@ -319,9 +391,14 @@
       "gallery_id": "portraits",
       "alt": "Творческий портрет",
       "object_position": "center center",
-      "gallery_photos": [],
+      "gallery_photos": [
+        {
+          "image": "/assets/uploads/172-2cbtbtnqheqedw_p3fyc8m5og2vre_xp3hb0lhvgk4zybhd9wna_h8cikwdcx60spnmjwvj-lz4g.jpg",
+          "alt": "Творческий портрет"
+        }
+      ],
       "title": "Личные портреты",
-      "image": "/assets/uploads/172-2cbtbtnqheqedw_p3fyc8m5og2vre_xp3hb0lhvgk4zybhd9wna_h8cikwdcx60spnmjwvj-lz4g.jpg",
+      "image": "/assets/uploads/172-2cbtbtnqheqedw_p3fyc8m5og2vre_xp3hb0lhvgk4zybhd9wna_h8cikwdcx60spnmjwvj-lz4g.webp",
       "category": "portrait"
     },
     {
@@ -435,7 +512,7 @@
     },
     {
       "title": "Отдаём результат",
-      "description": "Отредактированный материал передаём в удобном цифровом формате в течении недели. Готово!",
+      "description": "Отредактированный материал передаём в удобном цифровом формате в течение недели. Готово!",
       "enabled": true
     }
   ],
@@ -503,7 +580,7 @@
     "live_label": "LIVE",
     "enabled": true,
     "min_hours": 1,
-    "cta_label": "Обсудить этот вариант ↗︎",
+    "cta_label": "Обсудить этот вариант +",
     "duration_label": "Длительность",
     "hour_one": "час",
     "hours_short": "ч",

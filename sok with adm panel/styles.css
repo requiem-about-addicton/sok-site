@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Unbounded:wght@800&display=swap');
 
 :root{
   --forest:#073d2c;
@@ -699,7 +698,66 @@ button,
     }
 }
 
-/* Убираем панель фильтров портфолио */
-#portfolioToolbar {
-    display: none !important;
+/* СОК — ритм, адаптивность и движение */
+.hero{min-height:min(94svh,980px);padding:112px 0 74px}
+.hero-grid{gap:clamp(28px,4vw,70px)}
+.hero-copy h1{font-size:clamp(60px,6.6vw,104px);line-height:1;margin:20px 0 22px}
+.hero-lead{max-width:45ch;text-wrap:pretty;color:#e3efe8}
+.hero-visual{height:clamp(495px,69svh,660px)}
+.hero-photo-main{width:85%;height:84%;top:6%;transform:rotate(2deg)}
+.hero-photo-small{width:45%;height:43%;transform:rotate(-5deg);border-width:5px}
+.hero-badge{left:6%;top:2%;max-width:none}
+.hero-badge span{font-size:12px}
+.hero-tags a{font-size:14px;color:#e0ede6}
+.hero-tags{margin-top:20px}
+.hero-actions{margin-top:26px}
+.btn,.header-cta,.filter-btn,.desktop-nav a{font-size:14px}
+.btn{padding:0 19px}
+.pulse-dot{animation:none}
+.ticker-track{padding-right:26px}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.portfolio-toolbar{position:static;display:flex;flex-wrap:wrap}
+.portfolio-grid.filtered{grid-template-columns:repeat(auto-fit,minmax(min(345px,100%),1fr))}
+.filtered .project{grid-column:auto}
+.filtered .project:only-child{min-height:clamp(350px,50vw,640px)}
+.reveal{transform:translateY(12px);transition:opacity .42s ease-out,transform .5s ease-out}
+.hero-copy.reveal{opacity:1;transform:none}
+:focus-visible{outline:3px solid #60b4ff;outline-offset:3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .hero-photo img{transition:transform .65s ease}
+ .hero-photo:hover img,.project-open:hover img{transform:scale(1.022)}
+ .project-open:hover{transform:translateY(-2px)}
+ .project-open:hover .project-arrow{transform:none}
 }
+@media(min-width:761px) and (max-width:1100px){
+ .hero-grid{grid-template-columns:1fr 1fr}
+ .hero-copy h1{font-size:6.7vw}
+ .hero-visual{height:52vw}
+ .hero-sticker{width:86px;height:86px}
+ .hero-actions .btn{width:100%}
+}
+@media(max-width:760px){
+ .hero{padding:90px 0 32px;min-height:auto}
+ .hero-grid{grid-template-columns:1fr;gap:25px}
+ .hero-copy h1{font-size:clamp(44px,12vw,76px);margin:14px 0 16px}
+ .hero-lead,.section-head>p,.team-intro,.process-lead{font-size:16px;line-height:1.45}
+ .hero-actions{margin-top:20px;gap:9px}
+ .hero-actions .btn{min-height:49px}
+ .hero-tags{display:none}
+ .hero-visual{height:min(95vw,480px)}
+ .hero-badge{left:2%;top:0}
+ .hero-badge span{font-size:12px;padding:6px}
+ .hero-photo-small{bottom:1%}
+ .portfolio-toolbar{gap:3px}
+ .filter-btn{flex:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal{transform:none;opacity:1}
+}
+.hero-blob-a{opacity:.17;filter:blur(75px);pointer-events:none}
+.hero-copy h1{letter-spacing:-.035em}
+.header-cta{white-space:nowrap}
+.team-card figure.unavailable{display:grid;place-items:center;background:linear-gradient(140deg,var(--forest-2),var(--forest-3));font:800 88px var(--font-heading);color:var(--lime)}
+.team-card figure.unavailable:after{display:none}
+@media(max-width:980px){.desktop-nav,.header-cta{display:none}.menu-toggle{display:flex;margin-left:auto}}

@@ -6,7 +6,8 @@
   <meta name="theme-color" id="themeColorMeta" content="#073d2c">
   <meta name="description" content="СОК — фото, видео и контент для событий, свадеб, бизнеса и личных историй.">
   <title>СОК — фото / видео / контент</title>
-  <link rel="preconnect" href="https://thb.tildacdn.pub" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&amp;family=Unbounded:wght@800&amp;display=swap" media="print" onload="this.media='all'">
+  <link rel="preload" href="content/site.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-cms="decap">
@@ -55,8 +56,8 @@
       <div class="container hero-grid">
         <div class="hero-copy reveal">
           <div class="eyebrow" id="heroEyebrow"><span class="pulse-dot"></span> Команда фото и видео</div>
-          <h1 id="heroTitle">Снимаем<br>так, чтобы<br><em>цепляло.</em></h1>
-          <p class="hero-lead" id="heroLead">Живые события, люди, бренды и истории. Выбирай нужное направление — и сразу смотри релевантные работы.</p>
+          <h1 id="heroTitle">Ваши<br>эмоции<br><em>от нас</em></h1>
+          <p class="hero-lead" id="heroLead">Юбилеи, свадьбы, корпоративы, бизнес. Выбирай нужное направление!</p>
           <div class="hero-actions" id="heroActions">
             <a class="btn btn-lime" id="heroPrimary" href="#portfolio">Смотреть портфолио <span>↓︎</span></a>
             <a class="btn btn-ghost" id="heroSecondary" href="#prices">Посчитать стоимость</a>
@@ -72,10 +73,10 @@
         <div class="hero-visual reveal" aria-label="Примеры работ">
           <div class="hero-sticker sticker-one" id="heroSticker">СОЧНО<br>В КАДРЕ</div>
           <figure class="hero-photo hero-photo-main">
-            <img id="heroMainImage" src="https://thb.tildacdn.pub/tild3663-3538-4334-a438-356663393230/-/empty/05062026-156.jpg" alt="Пример событийной съёмки" fetchpriority="high">
+            <img id="heroMainImage" src="/assets/uploads/dsc08236.webp" alt="Молодожёны под фатой" fetchpriority="high">
           </figure>
           <figure class="hero-photo hero-photo-small">
-            <img id="heroSmallImage" src="https://thb.tildacdn.pub/tild3038-3430-4539-b730-656233613133/-/empty/RlPFHQmmNe0VCW8LSXV3.jpg" alt="Пример портретной съёмки" fetchpriority="high">
+            <img id="heroSmallImage" src="/assets/uploads/3pihf3qt3pajldqaswgaadaaevsnbgizladcutkt1fkz4tjaexg_5u4fbuumluv60qctvqby01mfjbbbc0rzasxhja_bea.webp" alt="Танцевальный дуэт на сцене" decoding="async">
           </figure>
           <div class="hero-badge" id="heroBadges" aria-hidden="true"><span>PHOTO</span><span>VIDEO</span><span>CONTENT</span></div>
         </div>
@@ -153,7 +154,7 @@
         <div class="portfolio-grid" id="portfolioGrid">
           <article class="project project-wide reveal" data-category="event" data-title="Событие / Репортаж" data-index="0">
             <button class="project-open" type="button" aria-label="Открыть работу Событие / Репортаж">
-              <img src="https://thb.tildacdn.pub/tild3663-3538-4334-a438-356663393230/-/empty/05062026-156.jpg" alt="Событийная репортажная съёмка" loading="lazy">
+              <img src="/assets/uploads/dsc08236.webp" alt="Событийная репортажная съёмка" loading="lazy">
               <span class="project-overlay"></span>
               <span class="project-meta"><small>EVENT</small><strong>Событие / Репортаж</strong></span>
               <span class="project-arrow">↗︎</span>
@@ -162,7 +163,7 @@
 
           <article class="project project-tall reveal" data-category="wedding" data-title="История двоих" data-index="1">
             <button class="project-open" type="button" aria-label="Открыть работу История двоих">
-              <img src="https://thb.tildacdn.pub/tild3465-3061-4566-a339-663062363765/-/empty/8FkZmIFanv853HRN__Sx.jpg" alt="Свадебная история" loading="lazy">
+              <img src="/assets/uploads/092-s24sb8pim5lbtoduykuthl3mpc6irmonps6hplyqr-sxvmqajbgsfuvo6jg9giugzabkrb5cq3x8.webp" alt="Свадебная история" loading="lazy">
               <span class="project-overlay"></span>
               <span class="project-meta"><small>WEDDING</small><strong>История двоих</strong></span>
               <span class="project-arrow">↗︎</span>
@@ -171,7 +172,7 @@
 
           <article class="project reveal" data-category="business" data-title="Команда в кадре" data-index="2">
             <button class="project-open" type="button" aria-label="Открыть работу Команда в кадре">
-              <img src="https://thb.tildacdn.pub/tild6131-3435-4732-b963-623565646362/-/empty/05062026-173.jpg" alt="Бизнес-съёмка команды" loading="lazy">
+              <img src="/assets/uploads/dsc07100.webp" alt="Бизнес-съёмка команды" loading="lazy">
               <span class="project-overlay"></span>
               <span class="project-meta"><small>BUSINESS</small><strong>Команда в кадре</strong></span>
               <span class="project-arrow">↗︎</span>
@@ -180,7 +181,7 @@
 
           <article class="project reveal" data-category="portrait" data-title="Портрет / Character" data-index="3">
             <button class="project-open" type="button" aria-label="Открыть работу Портрет / Character">
-              <img src="https://thb.tildacdn.pub/tild3038-3430-4539-b730-656233613133/-/empty/RlPFHQmmNe0VCW8LSXV3.jpg" alt="Портретная съёмка" loading="lazy">
+              <img src="/assets/uploads/023-r9jjcrh-vqgxdeamxqng5bb8kb_d_527-ynclcdbtw5cbyqtj2zw-sms9p-j3wjwmkhzyszyzzec.webp" alt="Портретная съёмка" loading="lazy">
               <span class="project-overlay"></span>
               <span class="project-meta"><small>PORTRAIT</small><strong>Портрет / Character</strong></span>
               <span class="project-arrow">↗︎</span>
@@ -189,7 +190,7 @@
 
           <article class="project project-wide reveal" data-category="event" data-title="Выпускной / Energy" data-index="4">
             <button class="project-open" type="button" aria-label="Открыть работу Выпускной / Energy">
-              <img src="https://thb.tildacdn.pub/tild3664-3835-4136-a631-376330383562/-/empty/05062026-254.jpg" alt="Съёмка выпускного" loading="lazy">
+              <img src="/assets/uploads/320-hfs0cukkrcqhtxdxbqwmbpcz5gr2-nv0rk_ya8agsr-pgspm49bbncpnve-smssx28imizsywxx3.webp" alt="Съёмка выпускного" loading="lazy">
               <span class="project-overlay"></span>
               <span class="project-meta"><small>EVENT</small><strong>Выпускной / Energy</strong></span>
               <span class="project-arrow">↗︎</span>
@@ -198,7 +199,7 @@
 
           <article class="project reveal" data-category="business" data-title="Бренд / Продукт" data-index="5">
             <button class="project-open" type="button" aria-label="Открыть работу Бренд / Продукт">
-              <img src="https://thb.tildacdn.pub/tild6630-3532-4364-a630-616566643762/-/empty/05062026-269.jpg" alt="Контент для бизнеса" loading="lazy">
+              <img src="/assets/uploads/ik4fdbrkj1xvw6lqxis2b2d0eiajrcevgjtizyafe4t9_-dbrca_osb67gw5t9fv0umry48wdbpg6adqbnvoux4k7jbova.webp" alt="Контент для бизнеса" loading="lazy">
               <span class="project-overlay"></span>
               <span class="project-meta"><small>BUSINESS</small><strong>Бренд / Продукт</strong></span>
               <span class="project-arrow">↗︎</span>
@@ -207,7 +208,7 @@
 
           <article class="project project-tall reveal" data-category="wedding" data-title="Wedding story" data-index="6">
             <button class="project-open" type="button" aria-label="Открыть работу Wedding story">
-              <img src="https://thb.tildacdn.pub/tild6362-6566-4732-a135-396266643039/-/empty/16ShKflx3mx-uxOaNarb.jpg" alt="Свадебная съёмка" loading="lazy">
+              <img src="/assets/uploads/060-hwmswrn9j5-mfwjof9lxqplvgceci8vcc9wwv7ic-izh32pdtnwfz_tdoths5hmlpxbib8tgfafy.webp" alt="Свадебная съёмка" loading="lazy">
               <span class="project-overlay"></span>
               <span class="project-meta"><small>WEDDING</small><strong>Wedding story</strong></span>
               <span class="project-arrow">↗︎</span>
@@ -216,7 +217,7 @@
 
           <article class="project reveal" data-category="portrait" data-title="Личный кадр" data-index="7">
             <button class="project-open" type="button" aria-label="Открыть работу Личный кадр">
-              <img src="https://thb.tildacdn.pub/tild3334-3963-4764-a664-623238646462/-/empty/05062026-124.jpg" alt="Личная портретная съёмка" loading="lazy">
+              <img src="/assets/uploads/172-2cbtbtnqheqedw_p3fyc8m5og2vre_xp3hb0lhvgk4zybhd9wna_h8cikwdcx60spnmjwvj-lz4g.webp" alt="Личная портретная съёмка" loading="lazy">
               <span class="project-overlay"></span>
               <span class="project-meta"><small>PORTRAIT</small><strong>Личный кадр</strong></span>
               <span class="project-arrow">↗︎</span>
@@ -246,7 +247,7 @@
         <div class="team-rail" id="teamRail" tabindex="0" aria-label="Карточки фотографов и видеографов">
           <article class="team-card" data-team-index="0">
             <figure>
-              <img src="https://thb.tildacdn.pub/tild3038-3430-4539-b730-656233613133/-/empty/RlPFHQmmNe0VCW8LSXV3.jpg" alt="Дмитрий — фотограф" loading="lazy">
+              <img src="assets/gallery-video-cover.svg" alt="Дмитрий — фотограф" loading="lazy">
               <span>PHOTO</span>
             </figure>
             <div class="team-card-copy">
@@ -258,7 +259,7 @@
 
           <article class="team-card" data-team-index="1">
             <figure>
-              <img src="https://thb.tildacdn.pub/tild3663-3538-4334-a438-356663393230/-/empty/05062026-156.jpg" alt="Александр — видеограф" loading="lazy">
+              <img src="https://thb.tildacdn.pub/tild3038-3430-4539-b730-656233613133/-/empty/RlPFHQmmNe0VCW8LSXV3.jpg" alt="Александр — видеограф" loading="lazy">
               <span>VIDEO</span>
             </figure>
             <div class="team-card-copy">
@@ -270,7 +271,7 @@
 
           <article class="team-card" data-team-index="2">
             <figure>
-              <img src="https://thb.tildacdn.pub/tild3465-3061-4566-a339-663062363765/-/empty/8FkZmIFanv853HRN__Sx.jpg" alt="Карточка фотографа" loading="lazy">
+              <img src="https://thb.tildacdn.pub/tild3663-3538-4334-a438-356663393230/-/empty/05062026-156.jpg" alt="Карточка фотографа" loading="lazy">
               <span>PHOTO</span>
             </figure>
             <div class="team-card-copy">

@@ -9,7 +9,7 @@
 
   async function loadContent() {
     try {
-      const res = await fetch('content/site.json', { cache: 'no-store' });
+      const res = await fetch('content/site.json');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       siteData = await res.json();
       applyContent(siteData);
@@ -125,7 +125,7 @@
     const mobile = $('#mobileNav');
     if (desktop) desktop.innerHTML = nav.map(item => `<a href="${esc(item.href || '#')}">${esc(item.label || '')}</a>`).join('');
     if (mobile) mobile.innerHTML = nav.map((item, i) => `<a href="${esc(item.href || '#')}"><span>${String(i + 1).padStart(2,'0')}</span>${esc(item.label || '')}</a>`).join('');
-    setLink('#headerCta', config.cta_label || '', config.cta_href || '#', '↗︎');
+    setLink('#headerCta', config.cta_label || '', config.cta_href || '#');
     setText('#mobileFooterLeft', config.mobile_footer_left || '');
     setText('#mobileFooterRight', config.mobile_footer_right || '');
     if (config.background_scrolled) document.documentElement.style.setProperty('--header-scrolled', config.background_scrolled);
@@ -136,7 +136,7 @@
     if ($('#heroEyebrow')) $('#heroEyebrow').innerHTML = `<span class="pulse-dot"></span> ${esc(hero.eyebrow || '')}`;
     if ($('#heroTitle')) $('#heroTitle').innerHTML = `${esc(hero.line1 || '')}<br>${esc(hero.line2 || '')}<br><em>${esc(hero.line3 || '')}</em>`;
     setText('#heroLead', hero.lead || '');
-    setLink('#heroPrimary', hero.primary_label || '', hero.primary_href || '#', '↓︎');
+    setLink('#heroPrimary', hero.primary_label || '', hero.primary_href || '#');
     setLink('#heroSecondary', hero.secondary_label || '', hero.secondary_href || '#');
 
     const main = $('#heroMainImage');
@@ -274,7 +274,7 @@
           <img src="${esc(item.image)}" alt="${esc(item.alt || item.title)}" loading="lazy" style="object-position:${esc(item.object_position || 'center center')}">
           <span class="project-overlay"></span>
           <span class="project-meta"><small>${esc(labelForCategory(labels,item.category).toUpperCase())}</small><strong>${esc(item.title)}</strong></span>
-          <span class="project-arrow">${item.category === 'video' ? '▶' : '↗︎'}</span>
+          <span class="project-arrow">${item.category === 'video' ? '▶' : '+'}</span>
         ${closeTag}
       </article>`;
     }).join('');
@@ -288,7 +288,7 @@
       <span class="service-num">${String(i + 1).padStart(2,'0')}</span>
       <div><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p></div>
       <div class="service-tags">${(item.tags || []).map(t => `<span>${esc(t)}</span>`).join('')}</div>
-      <a href="#portfolio" data-service-filter="${esc(item.filter)}" aria-label="Показать ${esc(item.title)} в портфолио">${esc(item.link_label || '↗︎')}</a>
+      <a href="#portfolio" data-service-filter="${esc(item.filter)}" aria-label="Показать ${esc(item.title)} в портфолио">${esc(item.link_label || '+')}</a>
     </article>`).join('');
   }
 
@@ -310,7 +310,7 @@
       <h3>${esc(item.title)}</h3>
       <p>${esc(item.description)}</p>
       <div class="price-value">${formatNumber(item.rate)} <small>${esc(currency)} / ${esc(unit)}</small></div>
-      <a class="text-link" href="${esc(item.cta_href || '#contacts')}">${esc(item.cta || 'Обсудить')} <span>↗︎</span></a>
+      <a class="text-link" href="${esc(item.cta_href || '#contacts')}">${esc(item.cta || 'Обсудить')} </a>
     </article>`).join('');
     if (switcher) switcher.innerHTML = items.map((item, i) => `<button class="calc-plan${i === 0 ? ' active' : ''}" type="button" data-rate="${Number(item.rate || 0)}" data-plan="${esc(item.title)}" aria-pressed="${i === 0 ? 'true' : 'false'}">${esc(item.calculator_label || item.title)}</button>`).join('');
   }
@@ -320,13 +320,22 @@
     if (!rail) return;
     items = enabledItems(items);
     rail.innerHTML = items.map((item, i) => `<article class="team-card" data-team-index="${i}">
-      <figure><img src="${esc(item.image)}" alt="${esc(item.name)} — ${esc(item.role)}" loading="${i === 0 ? 'eager' : 'lazy'}" style="object-position:${esc(item.object_position || 'center center')}"><span>${esc(item.badge || 'CREW')}</span></figure>
+      <figure><img src="${esc(item.image)}" alt="${esc(item.name)} — ${esc(item.role)}" loading="lazy" decoding="async" style="object-position:${esc(item.object_position || 'center center')}"><span>${esc(item.badge || 'CREW')}</span></figure>
       <div class="team-card-copy">
         <div><div><small>${String(i+1).padStart(2,'0')} / ${esc(item.role)}</small><h3>${esc(item.name)}</h3></div></div>
         <p>${esc(item.description || '')}</p>
         <div class="team-tags">${(item.tags || []).map(tag => `<span>#${esc(String(tag).replace(/^#/,''))}</span>`).join('')}</div>
       </div>
     </article>`).join('');
+    rail.querySelectorAll('img').forEach((img,i) => {
+      const fallback = () => {
+        if (!img.parentElement) return;
+        img.parentElement.classList.add('unavailable');
+        img.replaceWith(document.createTextNode(items[i].name.slice(0,1)));
+      };
+      img.addEventListener('error',fallback,{once:true});
+      if (img.complete && !img.naturalWidth) fallback();
+    });
     const total = $('#teamTotal');
     const current = $('#teamCurrent');
     if (total) total.textContent = String(items.length).padStart(2,'0');
@@ -339,10 +348,10 @@
     if ($('#contactTitle')) $('#contactTitle').innerHTML = `${esc(c.line1 || '')}<br><em>${esc(c.line2 || '')}</em>`;
     setText('#contactLead', c.lead || '');
     const primary = $('#contactPrimary');
-    if (primary) { primary.href = c.primary_href || '#'; primary.innerHTML = `${esc(c.primary_label || '')} ↗︎`; }
+    if (primary) { primary.href = c.primary_href || '#'; primary.innerHTML = `${esc(c.primary_label || '')}`; }
     const list = $('#contactList');
     if (list) {
-      const rows = (c.items || []).map(item => `<a href="${esc(item.href || '#')}"><span>${esc(item.label)}</span><strong>${esc(item.value)}</strong><i>↗︎</i></a>`).join('');
+      const rows = (c.items || []).map(item => `<a href="${esc(item.href || '#')}"><span>${esc(item.label)}</span><strong>${esc(item.value)}</strong></a>`).join('');
       const copy = c.copy_email ? `<button type="button" class="copy-mail" data-copy="${esc(c.copy_email)}" data-success="${esc(c.copy_success_label || 'E-mail скопирован ✓')}"><span>${esc(c.copy_small_label || 'Быстро')}</span><strong>${esc(c.copy_label || 'Скопировать e-mail')}</strong><i>+</i></button>` : '';
       list.innerHTML = rows + copy;
     }
@@ -420,20 +429,26 @@
     menuToggle?.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
     mobileMenu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
-    const animationsEnabled = !body.classList.contains('no-animations');
+    const animationsEnabled = !body.classList.contains('no-animations') && !matchMedia('(prefers-reduced-motion: reduce)').matches;
     const observer = animationsEnabled && 'IntersectionObserver' in window ? new IntersectionObserver((entries, obs) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); obs.unobserve(e.target); } }), { threshold:.08, rootMargin:'0px 0px -40px' }) : null;
     $$('.reveal').forEach(el => observer ? observer.observe(el) : el.classList.add('in-view'));
 
     const applyFilter = filter => {
+      $('#portfolioGrid').classList.toggle('filtered', filter !== 'all');
       filterButtons.forEach(btn => { const on = btn.dataset.filter === filter; btn.classList.toggle('active', on); btn.setAttribute('aria-selected', String(on)); });
       projects.forEach(p => p.classList.toggle('is-hidden', filter !== 'all' && p.dataset.category !== filter));
     };
     filterButtons.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
     $$('[data-hero-filter],[data-service-filter]').forEach(link => link.addEventListener('click', () => {
       const f = link.dataset.heroFilter || link.dataset.serviceFilter;
-      setTimeout(() => applyFilter('all'), 180);
+      applyFilter(filterButtons.some(btn => btn.dataset.filter === f) ? f : 'all');
     }));
 
+    const business = document.querySelector('[data-service-filter="business"]');
+    if (business && !filterButtons.some(b => b.dataset.filter === 'business')) {
+      business.href = '#contacts';
+      business.setAttribute('aria-label','Обсудить съёмку для бизнеса');
+    }
     let currentProject = 0;
     const visibleProjects = () => projects.filter(p => !p.classList.contains('is-hidden'));
     const fillLightbox = project => {
@@ -522,26 +537,17 @@
         list.forEach((card, i) => { const d = Math.abs(card.getBoundingClientRect().left - railLeft); if (d < dist) { dist=d; closest=i; } });
         teamCurrent.textContent = String(closest + 1).padStart(2,'0');
       };
-      teamPrev?.addEventListener('click', () => teamRail.scrollBy({ left:-step(), behavior:'smooth' }));
-      teamNext?.addEventListener('click', () => teamRail.scrollBy({ left:step(), behavior:'smooth' }));
+      teamPrev?.addEventListener('click', () => teamRail.scrollBy({ left:-step(), behavior:animationsEnabled ? 'smooth' : 'instant' }));
+      teamNext?.addEventListener('click', () => teamRail.scrollBy({ left:step(), behavior:animationsEnabled ? 'smooth' : 'instant' }));
       teamRail.addEventListener('scroll', updateTeamCounter, { passive:true });
-      teamRail.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button !== 0) return; dragging=true; startX=e.clientX; startScroll=teamRail.scrollLeft; teamRail.classList.add('dragging'); teamRail.setPointerCapture?.(e.pointerId); });
+      teamRail.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; dragging=true; startX=e.clientX; startScroll=teamRail.scrollLeft; teamRail.classList.add('dragging'); teamRail.setPointerCapture?.(e.pointerId); });
       teamRail.addEventListener('pointermove', e => { if (!dragging) return; teamRail.scrollLeft = startScroll - (e.clientX - startX); });
       const stopDrag = e => { if (!dragging) return; dragging=false; teamRail.classList.remove('dragging'); try { teamRail.releasePointerCapture?.(e.pointerId); } catch {} };
       teamRail.addEventListener('pointerup', stopDrag); teamRail.addEventListener('pointercancel', stopDrag);
-      teamRail.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); teamRail.scrollBy({left:-step(),behavior:'smooth'}); } if (e.key === 'ArrowRight') { e.preventDefault(); teamRail.scrollBy({left:step(),behavior:'smooth'}); } });
+      teamRail.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); teamRail.scrollBy({left:-step(),behavior:animationsEnabled ? 'smooth' : 'instant'}); } if (e.key === 'ArrowRight') { e.preventDefault(); teamRail.scrollBy({left:step(),behavior:animationsEnabled ? 'smooth' : 'instant'}); } });
       updateTeamCounter();
     }
 
-    const cursor = $('.cursor-glow');
-    if (cursor && !body.classList.contains('no-cursor-glow') && matchMedia('(pointer:fine)').matches) window.addEventListener('mousemove', e => { cursor.style.left=`${e.clientX}px`; cursor.style.top=`${e.clientY}px`; cursor.style.opacity='1'; }, {passive:true});
-
-    const visual = $('.hero-visual');
-    if (visual && animationsEnabled && matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const main=$('.hero-photo-main',visual), small=$('.hero-photo-small',visual);
-      visual.addEventListener('mousemove', e => { const r=visual.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5; if(main)main.style.transform=`rotate(3.2deg) translate(${x*8}px, ${y*8}px)`; if(small)small.style.transform=`rotate(-7deg) translate(${x*-10}px, ${y*-10}px)`; });
-      visual.addEventListener('mouseleave', () => { if(main)main.style.transform='rotate(3.2deg)'; if(small)small.style.transform='rotate(-7deg)'; });
-    }
   }
 
   (async () => { await loadContent(); bindUI(); })();
