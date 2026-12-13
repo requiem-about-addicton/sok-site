@@ -698,3 +698,8 @@ button,
         line-height: 1.6;
     }
 }
+
+/* Убираем панель фильтров портфолио */
+#portfolioToolbar {
+    display: none !important;
+}
