@@ -259,22 +259,23 @@
     items = enabledItems(items);
     if (!toolbar || !grid) return;
     if (!items.length) { toolbar.innerHTML = ''; grid.innerHTML = ''; return; }
-
     const order = ['event','wedding','business','portrait'];
     const used = new Set(items.map(x => x.category));
     const categories = order.filter(x => used.has(x)).concat([...used].filter(x => !order.includes(x)));
     toolbar.innerHTML = `<button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">${esc(section.all_label || 'Все работы')}</button>` +
       categories.map(id => `<button class="filter-btn" type="button" data-filter="${esc(id)}" role="tab" aria-selected="false">${esc(labelForCategory(labels,id))}</button>`).join('');
-
     grid.innerHTML = items.map((item, i) => {
       const sizeClass = item.size === 'wide' ? ' project-wide' : item.size === 'tall' ? ' project-tall' : '';
+      const galleryHref = item.gallery_id ? `gallery.html?album=${encodeURIComponent(item.gallery_id)}` : '';
+      const openTag = galleryHref ? `<a class="project-open" data-gallery-link href="${esc(galleryHref)}" aria-label="Открыть галерею ${esc(item.title)}">` : `<button class="project-open" type="button" aria-label="Открыть работу ${esc(item.title)}">`;
+      const closeTag = galleryHref ? '</a>' : '</button>';
       return `<article class="project${sizeClass} reveal" data-category="${esc(item.category)}" data-title="${esc(item.title)}" data-index="${i}">
-        <button class="project-open" type="button" aria-label="Открыть работу ${esc(item.title)}">
+        ${openTag}
           <img src="${esc(item.image)}" alt="${esc(item.alt || item.title)}" loading="lazy" style="object-position:${esc(item.object_position || 'center center')}">
           <span class="project-overlay"></span>
           <span class="project-meta"><small>${esc(labelForCategory(labels,item.category).toUpperCase())}</small><strong>${esc(item.title)}</strong></span>
-          <span class="project-arrow">↗︎</span>
-        </button>
+          <span class="project-arrow">${item.category === 'video' ? '▶' : '↗︎'}</span>
+        ${closeTag}
       </article>`;
     }).join('');
   }
@@ -446,7 +447,7 @@
     };
     const moveProject = delta => { const list = visibleProjects(); if (!list.length) return; currentProject = (currentProject + delta + list.length) % list.length; fillLightbox(list[currentProject]); };
     const closeLightbox = () => { lightbox?.classList.remove('open'); lightbox?.setAttribute('aria-hidden','true'); body.classList.remove('lightbox-open'); };
-    projects.forEach(p => $('.project-open', p)?.addEventListener('click', () => showProject(p)));
+    projects.forEach(p => $('button.project-open', p)?.addEventListener('click', () => showProject(p)));
     prevButton?.addEventListener('click', () => moveProject(-1)); nextButton?.addEventListener('click', () => moveProject(1)); closeButton?.addEventListener('click', closeLightbox);
     lightbox?.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
     document.addEventListener('keydown', e => {
