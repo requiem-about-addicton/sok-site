@@ -431,7 +431,7 @@
     filterButtons.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
     $$('[data-hero-filter],[data-service-filter]').forEach(link => link.addEventListener('click', () => {
       const f = link.dataset.heroFilter || link.dataset.serviceFilter;
-      setTimeout(() => applyFilter(f), 180);
+      setTimeout(() => applyFilter('all'), 180);
     }));
 
     let currentProject = 0;
