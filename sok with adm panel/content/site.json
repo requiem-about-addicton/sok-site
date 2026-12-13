@@ -211,7 +211,11 @@
     }
   ],
   "portfolio_section": {
+    "heading_line1": "Смотри то,",
+    "heading_line2": "что нужно",
     "enabled": true,
+    "heading_accent": "тебе",
+    "eyebrow": "Портфолио ",
     "background": {
       "color": "#f3f1e8",
       "image": "",
@@ -221,10 +225,6 @@
     },
     "muted_color": "#637068",
     "text_color": "#0b1711",
-    "heading_line1": "Смотри то,",
-    "heading_line2": "что нужно",
-    "heading_accent": "тебе",
-    "eyebrow": "Портфолио ",
     "all_label": "Все работы",
     "lead": "Выбери тип съёмки — ниже останутся только подходящие работы"
   },
@@ -237,107 +237,113 @@
   },
   "portfolio": [
     {
-      "title": "Свадебная фотография",
-      "category": "",
-      "image": "/assets/uploads/dsc08236.jpg",
-      "alt": "Свадебная репортажная съёмка",
       "size": "wide",
       "enabled": true,
-      "object_position": "center center",
       "gallery_id": "wedding",
-      "gallery_photos": []
+      "alt": "Свадебная репортажная съёмка",
+      "object_position": "center center",
+      "gallery_photos": [],
+      "title": "Свадебная фотография",
+      "image": "/assets/uploads/dsc08236.jpg",
+      "category": ""
     },
     {
-      "title": "Концертная съёмка",
-      "category": "",
-      "image": "/assets/uploads/092-s24sb8pim5lbtoduykuthl3mpc6irmonps6hplyqr-sxvmqajbgsfuvo6jg9giugzabkrb5cq3x8.jpg",
-      "alt": "Концертная съёмка",
       "size": "tall",
       "enabled": true,
-      "object_position": "center center",
       "gallery_id": "concert",
-      "gallery_photos": []
+      "alt": "Концертная съёмка",
+      "object_position": "center center",
+      "gallery_photos": [],
+      "title": "Концертная съёмка",
+      "image": "/assets/uploads/092-s24sb8pim5lbtoduykuthl3mpc6irmonps6hplyqr-sxvmqajbgsfuvo6jg9giugzabkrb5cq3x8.jpg",
+      "category": ""
     },
     {
-      "title": "Студийный портрет",
-      "category": "",
-      "image": "/assets/uploads/dsc07100.jpg",
-      "alt": "Студийный портрет",
       "size": "normal",
       "enabled": true,
-      "object_position": "center center",
       "gallery_id": "studio",
-      "gallery_photos": []
+      "alt": "Студийный портрет",
+      "object_position": "center center",
+      "gallery_photos": [],
+      "title": "Студийный портрет",
+      "image": "/assets/uploads/dsc07100.jpg",
+      "category": ""
     },
     {
-      "title": "Городская фотография",
-      "category": "",
-      "image": "/assets/uploads/023-r9jjcrh-vqgxdeamxqng5bb8kb_d_527-ynclcdbtw5cbyqtj2zw-sms9p-j3wjwmkhzyszyzzec.jpg",
-      "alt": "Городская фотография",
       "size": "normal",
       "enabled": true,
-      "object_position": "center center",
       "gallery_id": "city",
-      "gallery_photos": []
+      "alt": "Городская фотография",
+      "object_position": "center center",
+      "gallery_photos": [],
+      "title": "Городская фотография",
+      "image": "/assets/uploads/023-r9jjcrh-vqgxdeamxqng5bb8kb_d_527-ynclcdbtw5cbyqtj2zw-sms9p-j3wjwmkhzyszyzzec.jpg",
+      "category": ""
     },
     {
-      "title": "Детская фотосессия",
-      "category": "",
-      "image": "/assets/uploads/320-hfs0cukkrcqhtxdxbqwmbpcz5gr2-nv0rk_ya8agsr-pgspm49bbncpnve-smssx28imizsywxx3.jpg",
-      "alt": "Детская фотосессия",
       "size": "wide",
       "enabled": true,
-      "object_position": "center center",
       "gallery_id": "kids",
-      "gallery_photos": []
+      "alt": "Детская фотосессия",
+      "object_position": "center center",
+      "gallery_photos": [],
+      "title": "Детская фотосессия",
+      "image": "/assets/uploads/320-hfs0cukkrcqhtxdxbqwmbpcz5gr2-nv0rk_ya8agsr-pgspm49bbncpnve-smssx28imizsywxx3.jpg",
+      "category": ""
     },
     {
-      "title": "Мероприятия и праздники",
-      "category": "event",
-      "image": "/assets/uploads/ik4fdbrkj1xvw6lqxis2b2d0eiajrcevgjtizyafe4t9_-dbrca_osb67gw5t9fv0umry48wdbpg6adqbnvoux4k7jbova.jpg",
-      "alt": "Мероприятия и праздники",
       "size": "normal",
       "enabled": true,
-      "object_position": "center center",
       "gallery_id": "events",
-      "gallery_photos": []
+      "alt": "Мероприятия и праздники",
+      "object_position": "center center",
+      "gallery_photos": [],
+      "title": "Мероприятия и праздники",
+      "image": "/assets/uploads/ik4fdbrkj1xvw6lqxis2b2d0eiajrcevgjtizyafe4t9_-dbrca_osb67gw5t9fv0umry48wdbpg6adqbnvoux4k7jbova.jpg",
+      "category": ""
     },
     {
-      "title": "Семейная съёмка и крещение",
-      "category": "",
-      "image": "/assets/uploads/060-hwmswrn9j5-mfwjof9lxqplvgceci8vcc9wwv7ic-izh32pdtnwfz_tdoths5hmlpxbib8tgfafy.jpg",
-      "alt": "Семейная съёмка и крещение",
       "size": "tall",
       "enabled": true,
-      "object_position": "center center",
       "gallery_id": "family",
-      "gallery_photos": []
+      "alt": "Семейная съёмка и крещение",
+      "object_position": "center center",
+      "gallery_photos": [],
+      "title": "Семейная съёмка и крещение",
+      "image": "/assets/uploads/060-hwmswrn9j5-mfwjof9lxqplvgceci8vcc9wwv7ic-izh32pdtnwfz_tdoths5hmlpxbib8tgfafy.jpg",
+      "category": ""
     },
     {
-      "title": "Личные портреты",
-      "category": "portrait",
-      "image": "/assets/uploads/172-2cbtbtnqheqedw_p3fyc8m5og2vre_xp3hb0lhvgk4zybhd9wna_h8cikwdcx60spnmjwvj-lz4g.jpg",
-      "alt": "Творческий портрет",
       "size": "normal",
       "enabled": true,
-      "object_position": "center center",
       "gallery_id": "portraits",
-      "gallery_photos": []
+      "alt": "Творческий портрет",
+      "object_position": "center center",
+      "gallery_photos": [],
+      "title": "Личные портреты",
+      "image": "/assets/uploads/172-2cbtbtnqheqedw_p3fyc8m5og2vre_xp3hb0lhvgk4zybhd9wna_h8cikwdcx60spnmjwvj-lz4g.jpg",
+      "category": "portrait"
     },
     {
-      "title": "Видеосъёмка",
-      "category": "video",
-      "image": "assets/gallery-video-cover.svg",
-      "alt": "Видеоработы СОК Медиа",
       "size": "normal",
       "enabled": true,
-      "object_position": "center center",
+      "gallery_videos": [],
       "gallery_id": "video",
-      "gallery_videos": []
+      "alt": "Видеоработы СОК Медиа",
+      "object_position": "center center",
+      "title": "Видеосъёмка",
+      "image": "assets/gallery-video-cover.svg",
+      "category": "video"
     }
   ],
   "team_section": {
+    "heading_line1": "Наша",
+    "heading_line2": "команда",
     "enabled": true,
+    "prev_label": "Предыдущие карточки",
+    "next_label": "Следующие карточки",
+    "eyebrow": "Люди за кадром",
+    "swipe_left": "DRAG / SWIPE",
     "background": {
       "color": "#f3f1e8",
       "image": "",
@@ -347,12 +353,6 @@
     },
     "muted_color": "#637068",
     "text_color": "#0b1711",
-    "heading_line1": "Наша",
-    "heading_line2": "команда",
-    "prev_label": "Предыдущие карточки",
-    "next_label": "Следующие карточки",
-    "eyebrow": "Люди за кадром",
-    "swipe_left": "DRAG / SWIPE",
     "swipe_right": "Листай карточки",
     "lead": "Фотографы и видеографы, которые отвечают за кадр, атмосферу и итоговый материал"
   },
@@ -398,24 +398,14 @@
       "enabled": true,
       "badge": "VIDEO",
       "object_position": "center center"
-    },
-    {
-      "name": "???",
-      "role": "СОК",
-      "description": "Скоро пополнение!",
-      "image": "https://thb.tildacdn.pub/tild3465-3061-4566-a339-663062363765/-/empty/8FkZmIFanv853HRN__Sx.jpg",
-      "tags": [
-        "СОК",
-        "СОК",
-        "СОК"
-      ],
-      "enabled": true,
-      "badge": "CREW",
-      "object_position": "center center"
     }
   ],
   "process_section": {
+    "heading_line1": "От сообщения",
+    "heading_line2": "до готового",
     "enabled": true,
+    "heading_accent": "материала",
+    "eyebrow": "Как всё происходит",
     "background": {
       "color": "#fbfaf5",
       "image": "",
@@ -425,10 +415,6 @@
     },
     "muted_color": "#637068",
     "text_color": "#0b1711",
-    "heading_line1": "От сообщения",
-    "heading_line2": "до готового",
-    "heading_accent": "материала",
-    "eyebrow": "Как всё происходит",
     "lead": ""
   },
   "process": [
@@ -454,7 +440,11 @@
     }
   ],
   "prices_section": {
+    "heading_line1": "Сочная цена.",
+    "heading_line2": "Без сюрпризов.",
     "enabled": true,
+    "unit": "час",
+    "eyebrow": "Стоимость",
     "background": {
       "color": "#f3f1e8",
       "image": "",
@@ -463,17 +453,13 @@
       "size": "cover"
     },
     "muted_color": "#637068",
-    "text_color": "#0b1711",
-    "heading_line1": "Сочная цена.",
-    "heading_line2": "Без сюрпризов.",
-    "unit": "час",
-    "eyebrow": "Стоимость",
     "currency": "₽",
+    "text_color": "#0b1711",
     "lead": "+ В стоимость уже включены ретушь лучших фото и монтаж клипа или рилсов, а также размещение рекламных постов в наших соцсетях!"
   },
   "prices": [
     {
-      "rate": 2500,
+      "rate": 2000,
       "enabled": true,
       "featured": false,
       "cta": "Заказать съёмку",
@@ -486,7 +472,7 @@
       "key": "photo"
     },
     {
-      "rate": 3000,
+      "rate": 2500,
       "enabled": true,
       "featured": true,
       "cta": "Заказать съёмку",
@@ -499,16 +485,16 @@
       "key": "video"
     },
     {
-      "rate": 4000,
+      "rate": 5000,
       "enabled": true,
       "featured": true,
       "cta": "Заказать комплект",
-      "label": "COMBO",
+      "label": "КОМБО",
       "calculator_label": "Combo",
-      "title": "Фото + видео",
+      "title": "КОМБО: ФОТО + ВИДЕО И РИЛС",
       "pill": "команда",
       "cta_href": "#contacts",
-      "description": "Два формата в одной съёмке и единая визуальная подача",
+      "description": "Одновременная работа \nтрех специалистов: фотографа, видеографа и рилсмейкера.\n",
       "key": "combo"
     }
   ],
