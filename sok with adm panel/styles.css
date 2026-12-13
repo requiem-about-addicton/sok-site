@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
 :root{
   --forest:#073d2c;
   --forest-2:#0b533a;
@@ -527,4 +529,37 @@ a {
 
 .calculator.discount-active .duration-discount-badge small {
   opacity: .9;
+}
+
+/* Единый шрифт для всех устройств */
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body,
+button,
+input,
+textarea,
+select,
+a {
+    font-family: 'Inter', sans-serif !important;
+}
+
+.hero-copy h1,
+.section-head h2,
+.process-intro h2,
+.contact-copy h2,
+.team-card-copy h3,
+.mobile-menu nav a {
+    font-weight: 900;
+}
+
+.btn,
+.eyebrow,
+.filter-btn,
+.price-card,
+.calc-plan {
+    font-weight: 800;
 }
