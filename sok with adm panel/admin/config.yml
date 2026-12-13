@@ -247,7 +247,14 @@ collections:
                 collapsed: true
                 fields:
                   - {label: Название, name: title, widget: string, required: false}
-                  - {label: Ссылка на видео, name: url, widget: string, hint: 'MP4, WebM, YouTube или ссылка на видео на другой платформе.'}
+                  - label: Формат
+                    name: format
+                    widget: select
+                    default: video
+                    options:
+                      - {label: Видео, value: video}
+                      - {label: Рилсы, value: reel}
+                  - {label: Ссылка на видео, name: url, widget: string, hint: 'MP4, WebM, YouTube, VK Видео или Google Drive.'}
                   - {label: Обложка MP4 / WebM, name: poster, widget: image, required: false}
           - label: 10 · Заголовок команды
             name: team_section

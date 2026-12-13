@@ -62,7 +62,44 @@
     grid.classList.add('is-video');
     const entries = (Array.isArray(album.gallery_videos) ? album.gallery_videos : []).map(v => ({...v, parsed:safeUrl(v?.url)})).filter(v => v.parsed);
     lead.textContent = album.gallery_description || (entries.length ? 'Наши видео, фильмы и ролики.' : 'Видеоработы скоро появятся.');
-    entries.forEach((v,i) => {
+    const toolbar = document.createElement('div');
+    toolbar.className = 'gallery-video-filters';
+    toolbar.setAttribute('role', 'group');
+    toolbar.setAttribute('aria-label', 'Формат видеоработ');
+    grid.before(toolbar);
+    const filters = [
+      { id: 'video', label: 'Видео' },
+      { id: 'reel', label: 'Рилсы' }
+    ];
+    const formatOf = v => v.format === 'reel' ? 'reel' : 'video';
+    const buttons = filters.map(filter => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'gallery-video-filter';
+      button.textContent = filter.label + ' · ' + entries.filter(v => formatOf(v) === filter.id).length;
+      button.setAttribute('aria-controls', grid.id);
+      button.addEventListener('click', () => showFormat(filter.id, true));
+      toolbar.append(button);
+      return { button, id: filter.id };
+    });
+    function showFormat(format, updateURL = false) {
+      buttons.forEach(({button,id}) => button.setAttribute('aria-pressed', String(id === format)));
+      grid.classList.toggle('is-reels', format === 'reel');
+      grid.replaceChildren();
+      if (updateURL) {
+        const url = new URL(location.href);
+        if (format === 'reel') url.searchParams.set('format', 'reels');
+        else url.searchParams.delete('format');
+        history.replaceState(null, '', url.href);
+      }
+      const selected = entries.filter(v => formatOf(v) === format);
+      if (!selected.length) {
+        const empty = document.createElement('p');
+        empty.className = 'gallery-video-empty';
+        empty.textContent = format === 'reel' ? 'Рилсы скоро появятся.' : 'Видеоработы скоро появятся.';
+        grid.append(empty);
+      }
+      selected.forEach((v,i) => {
       const figure = document.createElement('figure'); figure.className = 'gallery-video';
       const u = v.parsed, name = v.title || `Видео ${i+1}`, yt = youtubeId(u), vk = vkEmbed(u);
       let media;
@@ -74,7 +111,9 @@
       const cap = document.createElement('figcaption'); cap.textContent = name;
       if (vk) { const link = document.createElement('a'); link.className = 'gallery-video-source'; link.href = u.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Смотреть в VK Видео ↗'; cap.append(link); }
       figure.append(media,cap); grid.append(figure);
-    });
+      });
+    }
+    showFormat(new URLSearchParams(location.search).get('format') === 'reels' ? 'reel' : 'video');
   }
   function applyTheme(site) {
     const root = document.documentElement.style;

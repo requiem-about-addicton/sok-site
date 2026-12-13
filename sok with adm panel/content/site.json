@@ -1039,83 +1039,103 @@
       "gallery_videos": [
         {
           "url": "https://drive.google.com/file/d/1_Xx8Xegbvmb5z6O9fN5fS_YBnf20cu2c/view",
-          "title": "10 октября — ролик 1"
+          "title": "10 октября — ролик 1",
+          "format": "video"
         },
         {
           "url": "https://drive.google.com/file/d/1C3Pnka15RRixIPRCWTGF0eOuPQ3Xn6uk/view",
-          "title": "10 октября — ролик 2"
+          "title": "10 октября — ролик 2",
+          "format": "video"
         },
         {
           "url": "https://drive.google.com/file/d/1ILPBXb0BKGlbYMhnYgOaYs0p_GnfF2AZ/view",
-          "title": "10 октября — ролик 3"
+          "title": "10 октября — ролик 3",
+          "format": "video"
         },
         {
           "url": "https://drive.google.com/file/d/1Z3tbNbNM25Ovw-oBPB2kLgspTpwgkvo3/view",
-          "title": "21 октября — видеосъёмка"
+          "title": "21 октября — видеосъёмка",
+          "format": "video"
         },
         {
           "url": "https://drive.google.com/file/d/1yf0sRyNZhQkssyDw1XO6FKDIQtffRPlo/view",
-          "title": "Детский день рождения"
+          "title": "Детский день рождения",
+          "format": "video"
         },
         {
           "url": "https://drive.google.com/file/d/1KckfebUVA3ntW6NaZ1kv2si_pRmnHmep/view",
-          "title": "День рождения"
+          "title": "День рождения",
+          "format": "video"
         },
         {
           "url": "https://drive.google.com/file/d/15PNtPb4nW1H2rt_3kwoJ7FPV_ZWCRuBB/view",
-          "title": "Свадебный фильм"
+          "title": "Свадебный фильм",
+          "format": "video"
         },
         {
           "url": "https://drive.google.com/file/d/1gG90xVtXfIgLGxOp0kwA4Q5bRbcsFB_H/view",
-          "title": "День рождения — Терраса"
+          "title": "День рождения — Терраса",
+          "format": "video"
         },
         {
           "url": "https://drive.google.com/file/d/1MaSmCUk2EyMF2nry_qKCOunuaHcay-3j/view",
-          "title": "Крестины — 4 июля 2026"
+          "title": "Крестины — 4 июля 2026",
+          "format": "video"
         },
         {
           "url": "https://vkvideo.ru/video-230338225_456239017?list=159ccff29cc9e78e58&t=37s",
-          "title": "Видеоработа 10"
+          "title": "Видеоработа 10",
+          "format": "reel"
         },
         {
           "url": "https://vkvideo.ru/video-230338225_456239022?list=01ada9062970cd23d6&t=1m49s",
-          "title": "Видеоработа 11"
+          "title": "Видеоработа 11",
+          "format": "video"
         },
         {
           "url": "https://vkvideo.ru/video-230338225_456239025?list=95f067556a2a82b9ec",
-          "title": "Видеоработа 12"
+          "title": "Видеоработа 12",
+          "format": "video"
         },
         {
           "url": "https://vkvideo.ru/video-230338225_456239028?list=5e68ecf1911756f8d2",
-          "title": "Видеоработа 13"
+          "title": "Видеоработа 13",
+          "format": "video"
         },
         {
           "url": "https://vkvideo.ru/video-230338225_456239018?list=2712af76c8d3e384e9&t=7m54s",
-          "title": "Видеоработа 14"
+          "title": "Видеоработа 14",
+          "format": "video"
         },
         {
           "url": "https://vkvideo.ru/video-230338225_456239019?list=9358ab134aca86068e&t=4m55s",
-          "title": "Видеоработа 15"
+          "title": "Видеоработа 15",
+          "format": "video"
         },
         {
           "url": "https://vkvideo.ru/video-230338225_456239027?list=c169fdfca5ad699bbb&t=3m50s",
-          "title": "Видеоработа 16"
+          "title": "Видеоработа 16",
+          "format": "video"
         },
         {
           "url": "https://vkvideo.ru/video-230338225_456239029?list=8fb462ebe39e7aa669&t=2m56s",
-          "title": "Видеоработа 17"
+          "title": "Видеоработа 17",
+          "format": "video"
         },
         {
           "url": "https://vkvideo.ru/video-230338225_456239031?list=8a80d013c37b7f13e1&t=2m2s",
-          "title": "Видеоработа 18"
+          "title": "Видеоработа 18",
+          "format": "video"
         },
         {
           "url": "https://vkvideo.ru/video-230338225_456239035?list=8d4e7b1edd2a55c11b&t=5s",
-          "title": "Видеоработа 19"
+          "title": "Видеоработа 19",
+          "format": "reel"
         },
         {
           "url": "https://vkvideo.ru/video-230338225_456239036?list=bed177c4b298ae3a4f",
-          "title": "Видеоработа 20"
+          "title": "Видеоработа 20",
+          "format": "video"
         }
       ],
       "gallery_id": "video",
