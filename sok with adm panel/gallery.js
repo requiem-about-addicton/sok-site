@@ -43,19 +43,37 @@
     if (['www.youtube.com','youtube.com','m.youtube.com','www.youtube-nocookie.com'].includes(u.hostname)) return u.searchParams.get('v') || u.pathname.match(/^\/(?:embed|shorts)\/([^/]+)/)?.[1];
     return null;
   }
+  function vkEmbed(u) {
+    if (!['vkvideo.ru','www.vkvideo.ru','vk.com','www.vk.com','vk.ru','www.vk.ru'].includes(u.hostname)) return null;
+    const match = u.pathname.match(/^\/video(-?\d+)_(\d+)\/?$/);
+    const oid = match ? match[1] : u.pathname === '/video_ext.php' ? u.searchParams.get('oid') : null;
+    const id = match ? match[2] : u.pathname === '/video_ext.php' ? u.searchParams.get('id') : null;
+    if (!oid || !id || !/^-?\d+$/.test(oid) || !/^\d+$/.test(id)) return null;
+    const embed = new URL('https://vkvideo.ru/video_ext.php');
+    embed.searchParams.set('oid', oid);
+    embed.searchParams.set('id', id);
+    embed.searchParams.set('hd', '2');
+    embed.searchParams.set('autoplay', '0');
+    const hash = u.searchParams.get('hash');
+    if (hash && /^[a-zA-Z0-9_-]+$/.test(hash)) embed.searchParams.set('hash', hash);
+    return embed.href;
+  }
   function renderVideos(album) {
     grid.classList.add('is-video');
     const entries = (Array.isArray(album.gallery_videos) ? album.gallery_videos : []).map(v => ({...v, parsed:safeUrl(v?.url)})).filter(v => v.parsed);
     lead.textContent = album.gallery_description || (entries.length ? 'Наши видео, фильмы и ролики.' : 'Видеоработы скоро появятся.');
     entries.forEach((v,i) => {
       const figure = document.createElement('figure'); figure.className = 'gallery-video';
-      const u = v.parsed, name = v.title || `Видео ${i+1}`, yt = youtubeId(u);
+      const u = v.parsed, name = v.title || `Видео ${i+1}`, yt = youtubeId(u), vk = vkEmbed(u);
       let media;
       if (/\.(mp4|webm|ogv|ogg)$/i.test(u.pathname)) { media = document.createElement('video'); media.src = u.href; media.controls = true; media.preload = 'none'; media.playsInline = true; const poster = safeUrl(v.poster); if (poster) media.poster = poster.href; media.setAttribute('aria-label',name); }
       else if (yt && /^[\w-]{11}$/.test(yt)) { media = document.createElement('iframe'); media.src = `https://www.youtube-nocookie.com/embed/${yt}`; media.title = name; media.loading = 'lazy'; media.allowFullscreen = true; media.allow = 'encrypted-media; picture-in-picture; fullscreen'; media.referrerPolicy = 'strict-origin-when-cross-origin'; }
+      else if (vk) { media = document.createElement('iframe'); media.src = vk; media.title = name; media.loading = 'lazy'; media.allowFullscreen = true; media.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock'; }
       else if (u.hostname === 'drive.google.com' && /^\/file\/d\/[\w-]+(?:\/view|\/preview)?\/?$/.test(u.pathname)) { const id = u.pathname.split('/')[3]; media = document.createElement('iframe'); media.src = 'https://drive.google.com/file/d/' + id + '/preview'; media.title = name; media.loading = 'lazy'; media.allowFullscreen = true; media.allow = 'autoplay; fullscreen; picture-in-picture'; }
       else { media = document.createElement('a'); media.className = 'gallery-video-link'; media.href = u.href; media.target = '_blank'; media.rel = 'noopener noreferrer'; media.textContent = 'Смотреть видео ↗'; }
-      const cap = document.createElement('figcaption'); cap.textContent = name; figure.append(media,cap); grid.append(figure);
+      const cap = document.createElement('figcaption'); cap.textContent = name;
+      if (vk) { const link = document.createElement('a'); link.className = 'gallery-video-source'; link.href = u.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Смотреть в VK Видео ↗'; cap.append(link); }
+      figure.append(media,cap); grid.append(figure);
     });
   }
   function applyTheme(site) {
