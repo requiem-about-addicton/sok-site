@@ -97,7 +97,14 @@
       const response = await fetch('content/site.json',{cache:'no-store'}); if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const data = await response.json(); applyTheme(data.site || {});
       const albums = (data.portfolio || []).filter(p => p.enabled !== false && p.gallery_id);
-      const id = new URLSearchParams(location.search).get('album'); const album = albums.find(p => p.gallery_id === id);
+      let id = new URLSearchParams(location.search).get('album');
+      if (id === 'portraits' && !albums.some(p => p.gallery_id === id)) {
+        id = 'studio';
+        const url = new URL(location.href);
+        url.searchParams.set('album', id);
+        history.replaceState(null, '', url.href);
+      }
+      const album = albums.find(p => p.gallery_id === id);
       const nav = $('galleryCategories');
       albums.filter(p => p !== album).forEach(p => {const a = document.createElement('a'); a.href = urlFor(p.gallery_id); a.textContent = p.title; nav.append(a);}); nav.hidden = !nav.children.length;
       setAlbumSEO(album);

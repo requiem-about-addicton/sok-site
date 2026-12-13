@@ -491,9 +491,13 @@
         {
           "image": "/assets/uploads/2026-10-18-dsc07496.webp",
           "alt": "Студийный портрет"
+        },
+        {
+          "image": "/assets/uploads/172-2cbtbtnqheqedw_p3fyc8m5og2vre_xp3hb0lhvgk4zybhd9wna_h8cikwdcx60spnmjwvj-lz4g.jpg",
+          "alt": "Творческий портрет"
         }
       ],
-      "title": "Студийный портрет",
+      "title": "Портреты",
       "image": "/assets/uploads/dsc07100.webp",
       "category": "portrait"
     },
@@ -1028,22 +1032,6 @@
       "title": "Семейная съёмка и крещение",
       "image": "/assets/uploads/060-hwmswrn9j5-mfwjof9lxqplvgceci8vcc9wwv7ic-izh32pdtnwfz_tdoths5hmlpxbib8tgfafy.webp",
       "category": "other"
-    },
-    {
-      "size": "normal",
-      "enabled": true,
-      "gallery_id": "portraits",
-      "alt": "Творческий портрет",
-      "object_position": "center center",
-      "gallery_photos": [
-        {
-          "image": "/assets/uploads/172-2cbtbtnqheqedw_p3fyc8m5og2vre_xp3hb0lhvgk4zybhd9wna_h8cikwdcx60spnmjwvj-lz4g.jpg",
-          "alt": "Творческий портрет"
-        }
-      ],
-      "title": "Личные портреты",
-      "image": "/assets/uploads/172-2cbtbtnqheqedw_p3fyc8m5og2vre_xp3hb0lhvgk4zybhd9wna_h8cikwdcx60spnmjwvj-lz4g.webp",
-      "category": "portrait"
     },
     {
       "size": "normal",
