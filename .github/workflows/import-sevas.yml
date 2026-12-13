@@ -1,0 +1,62 @@
+name: Import commercial photos
+on:
+  push:
+    branches: [sevas-photo-import-20261213]
+    paths: ['.github/workflows/import-sevas.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'gdown>=5.2,<6' 'Pillow>=11,<13'
+      - name: Import verified WebP copies
+        run: |
+          python - <<'PY'
+          import json,tempfile
+          from pathlib import Path
+          from concurrent.futures import ThreadPoolExecutor
+          from PIL import Image
+          import gdown
+          root=Path("sok with adm panel")
+          assets=root/"assets/uploads"
+          content=root/"content/site.json"
+          manifest=json.loads("[{\"name\":\"IMG_2060.webp\",\"id\":\"1UrbH2ogYJU6e62Ywrc78D2PKzhTyIwpr\",\"bytes\":354766},{\"name\":\"IMG_2063.webp\",\"id\":\"15ZriPE_ob2E618znE1oy884FhWgQsb10\",\"bytes\":494538},{\"name\":\"IMG_2064.webp\",\"id\":\"1gymVOgL4pLPcMNQOqLmPBXiBoOKK8CBy\",\"bytes\":347042},{\"name\":\"IMG_2726.webp\",\"id\":\"16I-qPaTeoj6ji8KYujBs7Y7ir_oiXikm\",\"bytes\":158202},{\"name\":\"IMG_2739.webp\",\"id\":\"1cXU9rgvMr3CxW4gNZZd2sVFNw1ER7X2i\",\"bytes\":89722},{\"name\":\"IMG_3644.webp\",\"id\":\"1UyVM0b68KbGL4UYyyf410eDcZlSw1tac\",\"bytes\":395506},{\"name\":\"IMG_3645.webp\",\"id\":\"1fDaVtP_v0k7CENPMoSUONE0d0RCfHMIM\",\"bytes\":172588},{\"name\":\"IMG_3649.webp\",\"id\":\"1zSprcxKeMc-msXNrWGJSmGOiXMsNRYRT\",\"bytes\":217000},{\"name\":\"IMG_3727.webp\",\"id\":\"1DwNY0JmHY4z4woVAmUoa3knfHHLs7VbS\",\"bytes\":150296},{\"name\":\"IMG_5741.webp\",\"id\":\"1nUVDUQT34En-KFw6gsiMJqT_FqMTkz62\",\"bytes\":314190},{\"name\":\"IMG_5746.webp\",\"id\":\"1roaCp5cXwiDkUYR4lTEb9tblhW5t8n2O\",\"bytes\":349810},{\"name\":\"IMG_5943.webp\",\"id\":\"1cNa7JEKfXEwnyCCt5zux4Sz1cDqNIcA9\",\"bytes\":284148},{\"name\":\"IMG_5948.webp\",\"id\":\"1zdrOvyIRKOImEYUay5RMTfRlE7HVa1ng\",\"bytes\":139234},{\"name\":\"IMG_5949.webp\",\"id\":\"1ZacK5MD3cbJjzDBtaE2r22JMXHRBgd9R\",\"bytes\":146326},{\"name\":\"IMG_5951.webp\",\"id\":\"1Ev5j0miHEvQHixjChFdj6ic5Uk6BfKIN\",\"bytes\":170586},{\"name\":\"IMG_5953.webp\",\"id\":\"1rTCF7Tn2TnLlpp_zneoup9J5XLJ0tkjf\",\"bytes\":266108},{\"name\":\"IMG_5955.webp\",\"id\":\"1SOFnwtItntwlKq-X5SV_y5GmFh5a6UJu\",\"bytes\":293362},{\"name\":\"IMG_6015.webp\",\"id\":\"1IrP9Ts1vS8FwCOgFKAR9DVJr-7cBHKOB\",\"bytes\":148986},{\"name\":\"IMG_7649.webp\",\"id\":\"1bxXUfOZUbxuDEwleGoBVIiLbdpwatGP7\",\"bytes\":146116},{\"name\":\"IMG_7650.webp\",\"id\":\"17www8f46NHtoFobJhR7OsZKpIBNaTe4C\",\"bytes\":47722},{\"name\":\"IMG_7653.webp\",\"id\":\"1i0UR46RF8JuGSbIHqXvxHNE9XXj-6lGO\",\"bytes\":81894},{\"name\":\"IMG_7672.webp\",\"id\":\"1NmtBs3tp6xS-PpannjfWlQUDMManuU8x\",\"bytes\":385434}]")
+          data=json.loads(content.read_text(encoding="utf-8"))
+          album=next(a for a in data["portfolio"] if a["gallery_id"]=="city")
+          assert album["title"]=="Коммерческая съёмка" and album["category"]=="business"
+          videos=json.dumps(next(a for a in data["portfolio"] if a["gallery_id"]=="video"),ensure_ascii=False)
+          def fetch(item):
+              name="sevas-"+item["name"].lower()
+              dest=assets/name
+              with tempfile.TemporaryDirectory() as td:
+                  tmp=Path(td)/name
+                  result=gdown.download(id=item["id"],output=str(tmp),quiet=True)
+                  assert result and tmp.stat().st_size==item["bytes"], name
+                  with Image.open(tmp) as im:
+                      assert im.format=="WEBP"
+                      im.verify()
+                  dest.write_bytes(tmp.read_bytes())
+              return {"image":"/assets/uploads/"+name,"alt":"Автомобильная съёмка"}
+          with ThreadPoolExecutor(max_workers=5) as pool:
+              entries=list(pool.map(fetch,manifest))
+          assert len(entries)==22
+          photos=album.setdefault("gallery_photos",[])
+          photos.extend(p for p in entries if not any(q["image"]==p["image"] for q in photos))
+          assert all((root/p["image"].lstrip("/")).exists() for p in entries)
+          assert videos==json.dumps(next(a for a in data["portfolio"] if a["gallery_id"]=="video"),ensure_ascii=False)
+          content.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("Verified 22 WebP files; total gallery photos:",len(photos))
+          PY
+      - name: Commit commercial gallery
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 'sok with adm panel/content/site.json' 'sok with adm panel/assets/uploads/sevas-'*.webp
+          git commit -m "Add 22 commercial portfolio photos"
+          git push origin HEAD:sevas-photo-import-20261213
