@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&family=Unbounded:wght@800&display=swap');
 
 :root{
   --forest:#073d2c;
@@ -531,35 +531,170 @@ a {
   opacity: .9;
 }
 
-/* Единый шрифт для всех устройств */
+/* =========================================
+   СОК МЕДИА — ФИРМЕННАЯ ТИПОГРАФИКА
+========================================= */
+
+:root {
+    --font-heading: 'Unbounded', sans-serif;
+    --font-body: 'Geologica', sans-serif;
+}
 
 html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
 }
 
-body,
+/* Основной текст */
+
+body {
+    font-family: var(--font-body) !important;
+    font-weight: 400;
+}
+
 button,
 input,
 textarea,
 select,
 a {
-    font-family: 'Inter', sans-serif !important;
+    font-family: var(--font-body);
 }
 
+p {
+    font-weight: 400;
+}
+
+/* Крупные заголовки */
+
+h1,
+h2,
 .hero-copy h1,
 .section-head h2,
 .process-intro h2,
 .contact-copy h2,
-.team-card-copy h3,
-.mobile-menu nav a {
-    font-weight: 900;
+.team-hero-copy h1,
+.team-showcase-head h2,
+.team-cta h2,
+.gallery-main h1 {
+    font-family: var(--font-heading) !important;
+    font-weight: 800 !important;
+    line-height: 1.05;
+    letter-spacing: -0.055em;
+    overflow-wrap: anywhere;
 }
 
+/* Главный экран */
+
+.hero-copy h1 {
+    font-size: clamp(42px, 5.7vw, 88px);
+}
+
+/* Заголовки разделов */
+
+.section-head h2,
+.process-intro h2,
+.contact-copy h2,
+.team-showcase-head h2,
+.team-cta h2 {
+    font-size: clamp(32px, 4.6vw, 70px);
+}
+
+.team-hero-copy h1 {
+    font-size: clamp(42px, 7vw, 104px);
+}
+
+/* Заголовки галерей */
+
+.gallery-page .gallery-main h1 {
+    font-size: clamp(30px, 5.5vw, 80px);
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+}
+
+/* Карточки портфолио, услуги, команда */
+
+h3,
+h4,
+.project-meta strong,
+.service-row h3,
+.team-card-copy h3,
+.price-card h3,
+.steps strong,
+.principle strong {
+    font-family: var(--font-body);
+    font-weight: 700 !important;
+    letter-spacing: -0.035em;
+}
+
+.project-meta strong {
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+/* Кнопки, меню и фильтры */
+
 .btn,
-.eyebrow,
+button,
+.desktop-nav a,
+.mobile-menu nav a,
+.header-cta,
 .filter-btn,
-.price-card,
-.calc-plan {
-    font-weight: 800;
+.calc-plan,
+.gallery-back,
+.gallery-page .gallery-categories a {
+    font-weight: 500 !important;
+}
+
+.eyebrow,
+.ticker-track,
+.hero-sticker,
+.hero-badge span {
+    font-weight: 700;
+}
+
+/* Мобильная версия */
+
+@media (max-width: 760px) {
+
+    .hero-copy h1 {
+        font-size: clamp(34px, 10.5vw, 72px);
+        line-height: 1.08;
+        letter-spacing: -0.05em;
+    }
+
+    .section-head h2,
+    .process-intro h2,
+    .contact-copy h2,
+    .team-showcase-head h2,
+    .team-cta h2 {
+        font-size: clamp(27px, 7.5vw, 52px);
+        line-height: 1.12;
+    }
+
+    .team-hero-copy h1 {
+        font-size: clamp(34px, 10vw, 66px);
+    }
+
+    .gallery-page .gallery-main h1 {
+        font-size: clamp(25px, 7vw, 48px);
+    }
+
+    .mobile-menu nav a {
+        font-size: clamp(25px, 8vw, 44px);
+        letter-spacing: -0.04em;
+    }
+
+    .project-meta strong {
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .team-card-copy h3 {
+        font-size: 32px;
+    }
+
+    .hero-lead {
+        font-size: 15px;
+        line-height: 1.6;
+    }
 }
