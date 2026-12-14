@@ -1160,7 +1160,8 @@
         {
           "url": "https://drive.google.com/file/d/15PNtPb4nW1H2rt_3kwoJ7FPV_ZWCRuBB/view",
           "title": "Свадебный фильм",
-          "format": "video"
+          "format": "video",
+          "enabled": false
         },
         {
           "url": "https://drive.google.com/file/d/1gG90xVtXfIgLGxOp0kwA4Q5bRbcsFB_H/view",
