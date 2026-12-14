@@ -96,6 +96,8 @@
       { id: 'reel', label: settings.reel_label || 'Рилсы' }
     ];
     const formatOf = v => v.format === 'reel' ? 'reel' : 'video';
+    const mobile = settings.mobile_player_optimization !== false && window.matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+    let disposeFormat = () => {};
     const buttons = filters.map(filter => {
       const button = document.createElement('button');
       button.type = 'button';
@@ -109,6 +111,7 @@
     function showFormat(format, updateURL = false) {
       buttons.forEach(({button,id}) => button.setAttribute('aria-pressed', String(id === format)));
       grid.classList.toggle('is-reels', format === 'reel');
+      disposeFormat();
       grid.replaceChildren();
       if (updateURL) {
         const url = new URL(location.href);
@@ -123,27 +126,106 @@
         empty.textContent = format === 'reel' ? 'Рилсы скоро появятся.' : 'Видеоработы скоро появятся.';
         grid.append(empty);
       }
+      const pending = new Set(), waiting = new Map(), cleanups = [];
+      let disposed = false, observer = null;
+      function drain() {
+        if (disposed) return;
+        for (const [card, job] of waiting) {
+          if (pending.size >= 2) break;
+          waiting.delete(card);
+          pending.add(card);
+          job(() => {pending.delete(card); drain();});
+        }
+      }
+      if (mobile && settings.click_to_play !== true && 'IntersectionObserver' in window) {
+        observer = new IntersectionObserver(records => {
+          records.forEach(record => {
+            const card = record.target;
+            if (record.isIntersecting && card.sokMount) waiting.set(card,card.sokMount);
+            else waiting.delete(card);
+          });
+          drain();
+        }, {rootMargin:'80px 0px',threshold:0});
+      }
+      disposeFormat = () => {
+        disposed = true; observer?.disconnect(); waiting.clear(); pending.clear();
+        cleanups.forEach(fn=>fn());
+      };
       selected.forEach((v,i) => {
-      const figure = document.createElement('figure'); figure.className = 'gallery-video';
-      const u = v.parsed, name = v.title || `Видео ${i+1}`, yt = youtubeId(u), vk = vkEmbed(u);
-      let media;
-      if (/\.(mp4|webm|ogv|ogg)$/i.test(u.pathname)) { media = document.createElement('video'); media.src = u.href; media.controls = true; media.preload = 'none'; media.playsInline = true; const poster = safeUrl(v.poster); if (poster) media.poster = poster.href; media.setAttribute('aria-label',name); }
-      else if (yt && /^[\w-]{11}$/.test(yt)) { media = document.createElement('iframe'); media.src = `https://www.youtube-nocookie.com/embed/${yt}`; media.title = name; media.loading = 'lazy'; media.allowFullscreen = true; media.allow = 'encrypted-media; picture-in-picture; fullscreen'; media.referrerPolicy = 'strict-origin-when-cross-origin'; }
-      else if (vk) { media = document.createElement('iframe'); media.src = vk; media.title = name; media.loading = 'lazy'; media.allowFullscreen = true; media.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock'; }
-      else if (u.hostname === 'drive.google.com' && /^\/file\/d\/[\w-]+(?:\/view|\/preview)?\/?$/.test(u.pathname)) { const id = u.pathname.split('/')[3]; media = document.createElement('iframe'); media.src = 'https://drive.google.com/file/d/' + id + '/preview'; media.title = name; media.loading = 'lazy'; media.allowFullscreen = true; media.allow = 'autoplay; fullscreen; picture-in-picture'; }
-      else { media = document.createElement('a'); media.className = 'gallery-video-link'; media.href = u.href; media.target = '_blank'; media.rel = 'noopener noreferrer'; media.textContent = 'Смотреть видео ↗'; }
-      if (settings.click_to_play === true && (media.tagName === 'IFRAME' || media.tagName === 'VIDEO')) {
-        const src = media.getAttribute('src'); media.removeAttribute('src');
-        const launch = document.createElement('button'); launch.type='button'; launch.className='gallery-video-launch';
-        launch.setAttribute('aria-label','Открыть проигрыватель: '+name);
-        const poster = safeUrl(v.poster);
-        if (poster) {const preview=image(poster.href,''); if (preview) launch.append(preview);}
-        const play=document.createElement('span'); play.className='gallery-video-play'; play.textContent='▶'; play.setAttribute('aria-hidden','true'); launch.append(play);
-        launch.addEventListener('click',() => {if (src) media.setAttribute('src',src); launch.replaceWith(media); media.focus();}, {once:true});
-        figure.append(launch);
-      } else figure.append(media);
-      if (settings.show_video_captions === true) {const cap=document.createElement('figcaption'); cap.textContent=name; figure.append(cap);}
-      grid.append(figure);
+        const figure = document.createElement('figure'); figure.className = 'gallery-video';
+        const u = v.parsed, name = v.title || 'Видео '+(i+1), yt = youtubeId(u), vk = vkEmbed(u);
+        let source = '', kind = 'iframe';
+        if (/\.(mp4|webm|ogv|ogg)$/i.test(u.pathname)) {source=u.href;kind='video';}
+        else if (yt && /^[\w-]{11}$/.test(yt)) source='https://www.youtube-nocookie.com/embed/'+yt;
+        else if (vk) source=vk;
+        else if (u.hostname==='drive.google.com' && /^\/file\/d\/[\w-]+(?:\/view|\/preview)?\/?$/.test(u.pathname)) source='https://drive.google.com/file/d/'+u.pathname.split('/')[3]+'/preview';
+        const poster=safeUrl(v.poster);
+        function makeMedia() {
+          const media=document.createElement(kind);
+          if (kind==='video') {
+            media.controls=true; media.preload='none'; media.playsInline=true;
+            media.setAttribute('playsinline','');
+            if (poster) media.poster=poster.href;
+            media.setAttribute('aria-label',name);
+          } else {
+            media.title=name; media.loading=mobile?'eager':'lazy'; media.allowFullscreen=true;
+            media.setAttribute('allowfullscreen','');
+            media.allow='autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock';
+            media.referrerPolicy='strict-origin-when-cross-origin';
+          }
+          if (mobile) media.dataset.deferredPlayer='true';
+          return media;
+        }
+        if (!source) {
+          const link=document.createElement('a');
+          link.className='gallery-video-link';link.href=u.href;link.target='_blank';link.rel='noopener noreferrer';
+          link.textContent='Смотреть видео ↗';figure.append(link);
+        } else if (mobile || settings.click_to_play===true) {
+          const stage=document.createElement('div'); stage.className='gallery-video-stage';
+          const launch=document.createElement('button');launch.type='button';launch.className='gallery-video-launch';
+          launch.setAttribute('aria-label','Открыть проигрыватель: '+name);
+          if (poster) {const preview=image(poster.href,'');if(preview)launch.append(preview);}
+          const play=document.createElement('span');play.className='gallery-video-play';play.textContent='▶';play.setAttribute('aria-hidden','true');launch.append(play);
+          stage.append(launch);figure.append(stage);
+          let media=null, timer=0, finish=null, mounted=false;
+          function stopWait() {
+            clearTimeout(timer);
+            if(finish){const done=finish;finish=null;done();}
+          }
+          function mount(done=()=>{}, retry=false) {
+            if(disposed || (mounted && !retry)){done();return;}
+            waiting.delete(figure);observer?.unobserve(figure);delete figure.sokMount;
+            stopWait();mounted=true;
+            if(media)media.remove();
+            media=makeMedia();
+            const current=media;
+            finish=done;
+            const settle=()=>{if(current!==media)return;stopWait();};
+            current.addEventListener(kind==='video'?'loadedmetadata':'load',settle,{once:true});
+            current.addEventListener('error',settle,{once:true});
+            stage.replaceChildren(current);
+            if(kind==='video'&&mobile)current.preload='metadata';
+            current.src=source;
+            timer=setTimeout(settle,8000);
+          }
+          launch.addEventListener('click',()=>mount());
+          if(mobile){
+            const actions=document.createElement('div');actions.className='gallery-player-actions';
+            const retry=document.createElement('button');retry.type='button';retry.className='gallery-player-action';
+            retry.setAttribute('aria-label','Перезагрузить видео: '+name);retry.title='Перезагрузить видео';retry.textContent='↻';
+            retry.addEventListener('click',()=>mount(()=>{},true));
+            const external=document.createElement('a');external.className='gallery-player-action';external.href=u.href;external.target='_blank';external.rel='noopener noreferrer';
+            external.setAttribute('aria-label','Открыть видео на исходной платформе: '+name);external.title='Открыть видео напрямую';external.textContent='↗';
+            actions.append(retry,external);figure.append(actions);
+          }
+          if(observer){figure.sokMount=mount;observer.observe(figure);}
+          // Older browsers without IntersectionObserver still have the explicit Play button.
+          cleanups.push(()=>{clearTimeout(timer);finish=null;});
+        } else {
+          const media=makeMedia();media.src=source;figure.append(media);
+        }
+        if(settings.show_video_captions===true){const cap=document.createElement('figcaption');cap.textContent=name;figure.append(cap);}
+        grid.append(figure);
       });
     }
     showFormat(new URLSearchParams(location.search).get('format') === 'reels' ? 'reel' : 'video');

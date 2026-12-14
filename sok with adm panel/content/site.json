@@ -1550,7 +1550,8 @@
     "show_video_captions": false,
     "show_video_counts": true,
     "video_label": "Видео",
-    "reel_label": "Рилсы"
+    "reel_label": "Рилсы",
+    "mobile_player_optimization": true
   },
   "page_loader": {
     "enabled": true,

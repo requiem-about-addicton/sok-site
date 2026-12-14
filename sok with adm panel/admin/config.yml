@@ -491,6 +491,7 @@ collections:
               - {label: Фото за одну загрузку, name: photo_page_size, widget: number, value_type: int, min: 0, max: 200, default: 0, required: false, hint: 0 — показать всё как раньше.}
               - {label: Текст кнопки ещё, name: more_label, widget: string, default: Показать ещё, required: false}
               - {label: Загружать плеер только после нажатия, name: click_to_play, widget: boolean, default: false, required: false}
+              - {label: Оптимизация видео на телефонах, name: mobile_player_optimization, widget: boolean, default: true, required: false, hint: Ограничивает одновременную загрузку встроенных плееров и добавляет кнопки повторной загрузки и прямого открытия.}
               - {label: Показывать названия под видео, name: show_video_captions, widget: boolean, default: false, required: false}
               - {label: Показывать число роликов, name: show_video_counts, widget: boolean, default: true, required: false}
               - {label: Название вкладки видео, name: video_label, widget: string, default: Видео, required: false}

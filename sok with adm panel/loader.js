@@ -59,7 +59,7 @@
     }
     doc.querySelectorAll('img[src],iframe[src],video[src],video source[src],[data-loading-background]').forEach(node=>{
       const target=node.tagName==='SOURCE'?node.parentElement:node;
-      if(!target||!shown(target))return;
+      if(!target||!shown(target)||target.hasAttribute('data-deferred-player'))return;
       if(node.hasAttribute('data-loading-background')){
         const bg=new Image();bg.src=node.dataset.loadingBackground;
         add('img',node.dataset.loadingBackground,bg);
