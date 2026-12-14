@@ -784,3 +784,6 @@ button,
 .phone-option i{font-style:normal;font-size:22px}
 .phone-option:first-child i{color:var(--lime)}
 .phone-option:focus-visible,.phone-dialog-close:focus-visible{outline:2px solid var(--forest-2);outline-offset:3px}
+
+/* Hide the redundant copy-email contact row. */
+#contactList .copy-mail{display:none!important}
