@@ -1550,5 +1550,14 @@
     "show_video_counts": true,
     "video_label": "Видео",
     "reel_label": "Рилсы"
+  },
+  "page_loader": {
+    "enabled": true,
+    "media_percent": 50,
+    "timeout_ms": 12000,
+    "duration_ms": 650,
+    "label": "Загрузка медиа",
+    "background": "",
+    "accent": ""
   }
 }

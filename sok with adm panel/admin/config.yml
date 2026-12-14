@@ -495,3 +495,16 @@ collections:
               - {label: Показывать число роликов, name: show_video_counts, widget: boolean, default: true, required: false}
               - {label: Название вкладки видео, name: video_label, widget: string, default: Видео, required: false}
               - {label: Название вкладки рилсов, name: reel_label, widget: string, default: Рилсы, required: false}
+          - label: 19 · Фирменный переход и загрузка
+            name: page_loader
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Включить экран загрузки и переходы, name: enabled, widget: boolean, default: true, required: false}
+              - {label: Минимальная доля загруженных медиа (%), name: media_percent, widget: number, value_type: int, min: 50, max: 100, default: 50, required: false}
+              - {label: Максимум ожидания (мс), name: timeout_ms, widget: number, value_type: int, min: 4000, max: 20000, default: 12000, required: false, hint: Защита от зависания на медленном интернете или недоступном видео.}
+              - {label: Длительность перехода (мс), name: duration_ms, widget: number, value_type: int, min: 300, max: 1000, default: 650, required: false}
+              - {label: Текст загрузки, name: label, widget: string, default: Загрузка медиа, required: false}
+              - {label: Фон перехода, name: background, widget: string, required: false, hint: Пустое поле — основной зелёный цвет сайта.}
+              - {label: Цвет акцента перехода, name: accent, widget: string, required: false, hint: Пустое поле — лаймовый цвет сайта.}

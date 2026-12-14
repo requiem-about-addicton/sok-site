@@ -4,7 +4,7 @@
   const title = $('galleryTitle'), lead = $('galleryLead'), grid = $('galleryGrid');
   const dialog = $('photoDialog'), photo = $('largePhoto'), caption = $('photoCaption');
   const prev = dialog.querySelector('.gallery-prev'), next = dialog.querySelector('.gallery-next');
-  let photos = [], index = 0, opener = null, startX = null, settings = {}, siteConfig = {};
+  let photos = [], index = 0, opener = null, startX = null, settings = {}, siteConfig = {}, loaderConfig = {};
   const bounded = (value, fallback, min, max) => {
     const n = value === undefined || value === null || value === '' ? fallback : Number(value);
     return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n))) : fallback;
@@ -190,7 +190,7 @@
     $('galleryYear').textContent = new Date().getFullYear();
     try {
       const response = await fetch('content/site.json',{cache:'no-store'}); if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data = await response.json(); settings=data.gallery_settings || {}; siteConfig=data.site || {}; applyTheme(siteConfig);
+      const data = await response.json(); settings=data.gallery_settings || {}; siteConfig=data.site || {}; loaderConfig=data.page_loader || {}; applyTheme(siteConfig);
       const albums = (data.portfolio || []).filter(p => p.enabled !== false && p.gallery_id);
       let id = new URLSearchParams(location.search).get('album');
       if (id === 'portraits' && !albums.some(p => p.gallery_id === id)) {
@@ -208,5 +208,5 @@
       if (album.category === 'video' || album.gallery_id === 'video') renderVideos(album); else renderPhotos(album);
     } catch (error) { console.error(error); title.textContent = 'Галерея недоступна'; lead.textContent = 'Не удалось загрузить работы. Попробуйте обновить страницу.'; }
   }
-  init();
+  init().finally(() => window.SOKLoader?.ready(loaderConfig, siteConfig));
 })();

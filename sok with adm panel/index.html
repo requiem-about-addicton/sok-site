@@ -23,8 +23,17 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600;700&amp;family=Unbounded:wght@800&amp;display=swap" media="print" onload="this.media='all'">
   <link rel="preload" href="content/site.json" as="fetch" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="loader.css">
+  <script src="loader.js"></script>
 </head>
 <body data-cms="decap">
+  <div id="sokLoader" class="sok-loader" role="status" aria-live="polite" aria-label="Загрузка страницы">
+    <div class="sok-loader-inner">
+      <img class="sok-loader-logo" src="/assets/uploads/sok-header.webp" alt="СОК Медиа" width="180" height="100">
+      <div class="sok-loader-track" aria-hidden="true"><span id="sokLoaderBar"></span></div>
+      <div class="sok-loader-status"><span id="sokLoaderLabel">Загрузка медиа</span><span id="sokLoaderPercent" aria-hidden="true">0%</span></div>
+    </div>
+  </div>
   <div class="cursor-glow" aria-hidden="true"></div>
 
   <header class="site-header" id="siteHeader">

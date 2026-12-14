@@ -47,6 +47,7 @@
     const overlay = Math.max(0, Math.min(0.95, Number(background.overlay ?? 0)));
     if (color) el.style.backgroundColor = color;
     if (image) {
+      el.dataset.loadingBackground = image;
       el.style.backgroundImage = overlay > 0
         ? `linear-gradient(rgba(0,0,0,${overlay}), rgba(0,0,0,${overlay})), url("${safeCssUrl(image)}")`
         : `url("${safeCssUrl(image)}")`;
@@ -54,6 +55,7 @@
       el.style.backgroundSize = background.size || 'cover';
       el.style.backgroundRepeat = 'no-repeat';
     } else {
+      delete el.dataset.loadingBackground;
       el.style.backgroundImage = '';
     }
   }
@@ -569,5 +571,8 @@
 
   }
 
-  (async () => { await loadContent(); bindUI(); })();
+  (async () => {
+    try { await loadContent(); bindUI(); }
+    finally { window.SOKLoader?.ready(siteData?.page_loader, siteData?.site); }
+  })();
 })();
