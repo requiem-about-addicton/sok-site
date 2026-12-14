@@ -765,3 +765,6 @@ button,
 /* Clean section headers and a logo-only loading curtain. */
 .eyebrow{display:none!important}
 #sokLoader .sok-loader-track,#sokLoader .sok-loader-status{display:none}
+
+/* Preserve the paragraph break before equipment in team biographies. */
+.team-card-copy p{white-space:pre-line}
