@@ -71,6 +71,22 @@
     if (site.title) document.title = site.title;
     const meta = $('meta[name="description"]');
     if (meta && site.description !== undefined) meta.content = site.description || '';
+    const shareTitle = site.social_title || site.title || document.title;
+    const shareDescription = site.social_description || site.description || meta?.content || '';
+    const shareImage = site.social_image || data.hero?.main_image;
+    for (const [selector, value] of [
+      ['meta[property="og:title"]', shareTitle], ['meta[name="twitter:title"]', shareTitle],
+      ['meta[property="og:description"]', shareDescription], ['meta[name="twitter:description"]', shareDescription],
+      ['meta[property="og:site_name"]', site.seo_brand || site.brand]
+    ]) { const node = $(selector); if (node && value) node.content = value; }
+    if (shareImage) {
+      try {
+        const url = new URL(shareImage, 'https://xn----8sbldqipn0a.xn--p1ai/');
+        if (['http:', 'https:'].includes(url.protocol)) {
+          for (const selector of ['meta[property="og:image"]','meta[name="twitter:image"]']) {const node = $(selector); if (node) node.content = url.href;}
+        }
+      } catch {}
+    }
     const theme = $('#themeColorMeta') || $('meta[name="theme-color"]');
     if (theme && site.theme_color) theme.content = site.theme_color;
 
@@ -479,8 +495,11 @@
    const updateCalc = () => {
   const h = Number(hoursRange?.value || 1);
 
-  const hourlyRate = h > 5
-    ? Math.max(0, currentRate - 500)
+  const threshold = Math.max(0, Number(calcConfig.discount_after_hours ?? 5) || 0);
+  const discount = Math.max(0, Number(calcConfig.discount_per_hour ?? 500) || 0);
+  const discountActive = calcConfig.discount_enabled !== false && h > threshold && discount > 0;
+  const hourlyRate = discountActive
+    ? Math.max(0, currentRate - discount)
     : currentRate;
 
   const total = h * hourlyRate;
@@ -488,7 +507,7 @@
   const calculator = $('.calculator');
 
   if (calculator) {
-    calculator.classList.toggle('discount-active', h > 5);
+    calculator.classList.toggle('discount-active', discountActive);
   }
 
   if (hoursOutput) {

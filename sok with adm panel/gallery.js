@@ -4,7 +4,11 @@
   const title = $('galleryTitle'), lead = $('galleryLead'), grid = $('galleryGrid');
   const dialog = $('photoDialog'), photo = $('largePhoto'), caption = $('photoCaption');
   const prev = dialog.querySelector('.gallery-prev'), next = dialog.querySelector('.gallery-next');
-  let photos = [], index = 0, opener = null, startX = null;
+  let photos = [], index = 0, opener = null, startX = null, settings = {}, siteConfig = {};
+  const bounded = (value, fallback, min, max) => {
+    const n = value === undefined || value === null || value === '' ? fallback : Number(value);
+    return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n))) : fallback;
+  };
   const urlFor = id => `gallery.html?album=${encodeURIComponent(id)}`;
   function safeUrl(value) {
     if (typeof value !== 'string' || !value.trim()) return null;
@@ -33,10 +37,30 @@
   photo.addEventListener('touchend', e => { if (startX !== null) { const delta = e.changedTouches[0].clientX - startX; if (Math.abs(delta) > 50) move(delta > 0 ? -1 : 1); startX = null; } }, {passive:true});
   function renderPhotos(album) {
     const entries = Array.isArray(album.gallery_photos) ? album.gallery_photos : [];
-    photos = entries.map(p => ({url: safeUrl(p?.image)?.href, alt: p?.alt || ''})).filter(p => p.url);
-    if (!photos.length && safeUrl(album.image)) photos = [{url:safeUrl(album.image).href,alt:album.alt || album.title}];
+    photos = entries.filter(p => p?.enabled !== false).map(p => ({
+      url: safeUrl(p?.image)?.href, thumbnail: safeUrl(p?.thumbnail)?.href, alt: p?.alt || ''
+    })).filter(p => p.url);
+    if (!entries.length && safeUrl(album.image)) photos = [{url:safeUrl(album.image).href,alt:album.alt || album.title}];
     lead.textContent = album.gallery_description || (photos.length ? 'Нажмите на фотографию, чтобы открыть её в полном размере.' : 'Фотографии скоро появятся.');
-    photos.forEach((p,i) => { const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gallery-photo'; btn.setAttribute('aria-label', `Открыть фотографию ${i+1}${p.alt ? ': ' + p.alt : ''}`); btn.append(image(p.url,p.alt)); btn.addEventListener('click', () => showPhoto(i,btn)); grid.append(btn); });
+    const size = bounded(settings.photo_page_size,0,0,200) || photos.length;
+    let shown = 0;
+    const more = document.createElement('button');
+    more.type = 'button'; more.className = 'gallery-load-more';
+    function appendPage() {
+      const end = Math.min(shown + size, photos.length);
+      for (let i=shown; i<end; i++) {
+        const p=photos[i], btn=document.createElement('button');
+        btn.type='button'; btn.className='gallery-photo';
+        btn.setAttribute('aria-label','Открыть фотографию '+(i+1)+(p.alt ? ': '+p.alt : ''));
+        const img=image(p.thumbnail || p.url,p.alt);
+        if (p.thumbnail && img) img.addEventListener('error', () => {if (img.src !== p.url) img.src=p.url;},{once:true});
+        btn.append(img); btn.addEventListener('click',() => showPhoto(i,btn)); grid.append(btn);
+      }
+      shown=end; more.hidden=shown>=photos.length;
+      more.textContent=(settings.more_label || 'Показать ещё')+' · '+shown+'/'+photos.length;
+    }
+    more.addEventListener('click',appendPage);
+    grid.after(more); appendPage();
   }
   function youtubeId(u) {
     if (u.hostname === 'youtu.be') return u.pathname.slice(1).split('/')[0];
@@ -60,7 +84,7 @@
   }
   function renderVideos(album) {
     grid.classList.add('is-video');
-    const entries = (Array.isArray(album.gallery_videos) ? album.gallery_videos : []).map(v => ({...v, parsed:safeUrl(v?.url)})).filter(v => v.parsed);
+    const entries = (Array.isArray(album.gallery_videos) ? album.gallery_videos : []).filter(v => v?.enabled !== false).map(v => ({...v, parsed:safeUrl(v?.url)})).filter(v => v.parsed);
     lead.textContent = album.gallery_description || (entries.length ? 'Наши видео, фильмы и ролики.' : 'Видеоработы скоро появятся.');
     const toolbar = document.createElement('div');
     toolbar.className = 'gallery-video-filters';
@@ -68,15 +92,15 @@
     toolbar.setAttribute('aria-label', 'Формат видеоработ');
     grid.before(toolbar);
     const filters = [
-      { id: 'video', label: 'Видео' },
-      { id: 'reel', label: 'Рилсы' }
+      { id: 'video', label: settings.video_label || 'Видео' },
+      { id: 'reel', label: settings.reel_label || 'Рилсы' }
     ];
     const formatOf = v => v.format === 'reel' ? 'reel' : 'video';
     const buttons = filters.map(filter => {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'gallery-video-filter';
-      button.textContent = filter.label + ' · ' + entries.filter(v => formatOf(v) === filter.id).length;
+      button.textContent = filter.label + (settings.show_video_counts === false ? '' : ' · ' + entries.filter(v => formatOf(v) === filter.id).length);
       button.setAttribute('aria-controls', grid.id);
       button.addEventListener('click', () => showFormat(filter.id, true));
       toolbar.append(button);
@@ -108,7 +132,18 @@
       else if (vk) { media = document.createElement('iframe'); media.src = vk; media.title = name; media.loading = 'lazy'; media.allowFullscreen = true; media.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock'; }
       else if (u.hostname === 'drive.google.com' && /^\/file\/d\/[\w-]+(?:\/view|\/preview)?\/?$/.test(u.pathname)) { const id = u.pathname.split('/')[3]; media = document.createElement('iframe'); media.src = 'https://drive.google.com/file/d/' + id + '/preview'; media.title = name; media.loading = 'lazy'; media.allowFullscreen = true; media.allow = 'autoplay; fullscreen; picture-in-picture'; }
       else { media = document.createElement('a'); media.className = 'gallery-video-link'; media.href = u.href; media.target = '_blank'; media.rel = 'noopener noreferrer'; media.textContent = 'Смотреть видео ↗'; }
-      figure.append(media); grid.append(figure);
+      if (settings.click_to_play === true && (media.tagName === 'IFRAME' || media.tagName === 'VIDEO')) {
+        const src = media.getAttribute('src'); media.removeAttribute('src');
+        const launch = document.createElement('button'); launch.type='button'; launch.className='gallery-video-launch';
+        launch.setAttribute('aria-label','Открыть проигрыватель: '+name);
+        const poster = safeUrl(v.poster);
+        if (poster) {const preview=image(poster.href,''); if (preview) launch.append(preview);}
+        const play=document.createElement('span'); play.className='gallery-video-play'; play.textContent='▶'; play.setAttribute('aria-hidden','true'); launch.append(play);
+        launch.addEventListener('click',() => {if (src) media.setAttribute('src',src); launch.replaceWith(media); media.focus();}, {once:true});
+        figure.append(launch);
+      } else figure.append(media);
+      if (settings.show_video_captions === true) {const cap=document.createElement('figcaption'); cap.textContent=name; figure.append(cap);}
+      grid.append(figure);
       });
     }
     showFormat(new URLSearchParams(location.search).get('format') === 'reels' ? 'reel' : 'video');
@@ -117,6 +152,10 @@
     const root = document.documentElement.style;
     for (const key of ['forest','forest_2','forest_3','lime','lime_soft','mint','cream','paper','ink','muted']) if (site.colors?.[key]) root.setProperty('--'+key.replace('_','-'),site.colors[key]);
     if (site.font_family) document.body.style.fontFamily = site.font_family;
+    root.setProperty('--gallery-photo-columns',String(bounded(settings.photo_columns,3,1,5)));
+    root.setProperty('--gallery-video-columns',String(bounded(settings.video_columns,2,1,3)));
+    root.setProperty('--gallery-reel-width',bounded(settings.reel_width,340,180,500)+'px');
+    if (site.favicon && safeUrl(site.favicon)) {const icon=document.createElement('link'); icon.rel='icon'; icon.href=safeUrl(site.favicon).href; document.head.append(icon);}
     if (Number.isFinite(site.layout?.radius)) root.setProperty('--radius',`${site.layout.radius}px`);
     if (Number.isFinite(site.layout?.container_width)) root.setProperty('--container-max',`${site.layout.container_width}px`);
     const logo = image(site.logo,site.logo_alt || site.brand || 'СОК');
@@ -131,8 +170,9 @@
     };
     if (!album) { setMeta('robots', 'noindex,follow'); return; }
     const canonical = 'https://xn----8sbldqipn0a.xn--p1ai/' + urlFor(album.gallery_id);
-    const pageTitle = album.title + ' — СОК Медиа, Чебоксары';
-    const pageDescription = album.gallery_description || album.title + ': портфолио СОК Медиа в Чебоксарах. Примеры работ фотографа и видеографа.';
+    const brand=siteConfig.seo_brand || 'СОК Медиа', area=siteConfig.service_area || '';
+    const pageTitle=album.seo_title || album.title+' — '+brand+(area ? ', '+area : '');
+    const pageDescription=album.seo_description || album.gallery_description || album.title+': портфолио '+brand+(area ? ', '+area : '')+'. Примеры работ фотографа и видеографа.';
     let link = document.querySelector('link[rel="canonical"]');
     if (!link) { link = document.createElement('link'); link.rel = 'canonical'; document.head.appendChild(link); }
     link.href = canonical;
@@ -150,7 +190,7 @@
     $('galleryYear').textContent = new Date().getFullYear();
     try {
       const response = await fetch('content/site.json',{cache:'no-store'}); if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data = await response.json(); applyTheme(data.site || {});
+      const data = await response.json(); settings=data.gallery_settings || {}; siteConfig=data.site || {}; applyTheme(siteConfig);
       const albums = (data.portfolio || []).filter(p => p.enabled !== false && p.gallery_id);
       let id = new URLSearchParams(location.search).get('album');
       if (id === 'portraits' && !albums.some(p => p.gallery_id === id)) {

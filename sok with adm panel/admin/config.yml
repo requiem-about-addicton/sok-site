@@ -4,12 +4,25 @@ backend:
   branch: main
 media_folder: sok with adm panel/assets/uploads
 public_folder: /assets/uploads
+locale: ru
+site_url: https://xn----8sbldqipn0a.xn--p1ai
+display_url: https://xn----8sbldqipn0a.xn--p1ai
+logo_url: https://xn----8sbldqipn0a.xn--p1ai/assets/uploads/sok-header.webp
+media_processing:
+  enabled: true
+  format:
+    enabled: true
+    default: webp
+  quality: 85
+  strip_metadata: true
 collections:
   - name: settings
-    label: Сайт
+    label: Управление сайтом
+    delete: false
     files:
       - name: site
-        label: Главная страница
+        label: СОК Медиа — контент и настройки
+        description: Все разделы, портфолио, оформление, SEO и цены. Используйте предпросмотр справа; изменения вступят в силу после публикации.
         file: sok with adm panel/content/site.json
         format: json
         fields:
@@ -20,6 +33,11 @@ collections:
             fields:
               - {label: Название вкладки браузера, name: title, widget: string, required: false}
               - {label: SEO-описание, name: description, widget: text, required: false}
+              - {label: Бренд для поисковых систем, name: seo_brand, widget: string, required: false}
+              - {label: Город / регион съёмки для SEO, name: service_area, widget: string, required: false}
+              - {label: Заголовок ссылки в соцсетях, name: social_title, widget: string, required: false, hint: Если пусто — используется SEO-заголовок.}
+              - {label: Описание ссылки в соцсетях, name: social_description, widget: text, required: false, hint: Если пусто — используется SEO-описание.}
+              - {label: Обложка ссылки в соцсетях, name: social_image, widget: image, required: false, hint: Если пусто — главное фото первого экрана.}
               - {label: Текстовое название бренда, name: brand, widget: string, required: false}
               - {label: PNG/SVG логотип, name: logo, widget: image, required: false, hint: Если заполнено — заменяет текстовое название в шапке.}
               - {label: Alt логотипа, name: logo_alt, widget: string, required: false}
@@ -225,27 +243,48 @@ collections:
             fields:
               - {label: Показывать, name: enabled, widget: boolean, default: true, required: false}
               - {label: Название работы, name: title, widget: string, required: false}
-              - {label: Категория, name: category, widget: string, required: false}
+              - {label: Категория, name: category, widget: select, required: false, options: [{label: Мероприятия, value: event}, {label: Свадьбы, value: wedding}, {label: Бизнес, value: business}, {label: Портреты, value: portrait}, {label: Другие работы, value: other}, {label: Видео, value: video}]}
               - {label: Фотография, name: image, widget: image, required: false}
               - {label: Alt изображения, name: alt, widget: string, required: false}
               - {label: Размер карточки, name: size, widget: select, default: normal, required: false, options: [{label: Обычная, value: normal}, {label: Широкая, value: wide}, {label: Высокая, value: tall}]}
               - {label: Позиция фото, name: object_position, widget: string, required: false, hint: 'Например center center, 50% 20%, left top'}
               - {label: 'ID галереи (латиница, уникальный)', name: gallery_id, widget: string, required: false, hint: 'Не меняйте ID существующей галереи, чтобы её ссылка не сломалась.'}
               - {label: Описание галереи, name: gallery_description, widget: text, required: false}
+              - {label: SEO-заголовок галереи, name: seo_title, widget: string, required: false}
+              - {label: SEO-описание галереи, name: seo_description, widget: text, required: false}
+              - label: Пакетное добавление фотографий
+                name: bulk_photo_files
+                widget: image
+                required: false
+                hint: Загрузите или выделите несколько изображений в медиабиблиотеке. При сохранении они добавятся в список фотографий без повторов.
+                media_library:
+                  config:
+                    multiple: true
+                    max_files: 200
+              - {label: Пакетное добавление фото по ссылкам, name: bulk_photo_urls, widget: text, required: false, hint: 'Одна прямая ссылка или путь /assets/uploads/… на строку. Можно указать подпись через вертикальную черту.'}
+              - {label: Пакетное добавление видео, name: bulk_video_urls, widget: text, required: false, hint: 'Одна ссылка на строку. Необязательно: ссылка | название.'}
+              - {label: Пакетное добавление рилсов, name: bulk_reel_urls, widget: text, required: false, hint: 'Одна ссылка на строку. Необязательно: ссылка | название.'}
               - label: Фотографии галереи
                 name: gallery_photos
                 widget: list
                 required: false
                 collapsed: true
+                summary: '{{fields.image}}'
+                label_singular: фотографию
                 fields:
+                  - {label: Показывать на сайте, name: enabled, widget: boolean, default: true, required: false}
                   - {label: Фотография, name: image, widget: image}
+                  - {label: Уменьшенное превью, name: thumbnail, widget: image, required: false, hint: По желанию. Оригинал открывается при нажатии.}
                   - {label: Подпись / alt, name: alt, widget: string, required: false}
               - label: Видео галереи
                 name: gallery_videos
                 widget: list
                 required: false
                 collapsed: true
+                summary: '{{fields.title}} — {{fields.format}}'
+                label_singular: ролик
                 fields:
+                  - {label: Показывать на сайте, name: enabled, widget: boolean, default: true, required: false}
                   - {label: Название, name: title, widget: string, required: false}
                   - label: Формат
                     name: format
@@ -255,7 +294,7 @@ collections:
                       - {label: Видео, value: video}
                       - {label: Рилсы, value: reel}
                   - {label: Ссылка на видео, name: url, widget: string, hint: 'MP4, WebM, YouTube, VK Видео или Google Drive.'}
-                  - {label: Обложка MP4 / WebM, name: poster, widget: image, required: false}
+                  - {label: Обложка видео / рилса, name: poster, widget: image, required: false, hint: Используется при включении загрузки плеера по нажатию.}
           - label: 10 · Заголовок команды
             name: team_section
             widget: object
@@ -387,6 +426,9 @@ collections:
               - {label: Минимум часов, name: min_hours, widget: number, required: false, value_type: int, min: 1, max: 100}
               - {label: Максимум часов, name: max_hours, widget: number, required: false, value_type: int, min: 1, max: 100}
               - {label: Часов по умолчанию, name: default_hours, widget: number, required: false, value_type: int, min: 1, max: 100}
+              - {label: Включить скидку за длительность, name: discount_enabled, widget: boolean, default: true, required: false}
+              - {label: Скидка после количества часов, name: discount_after_hours, widget: number, value_type: int, min: 0, max: 100, default: 5, required: false}
+              - {label: Скидка на каждый час, name: discount_per_hour, widget: number, value_type: int, min: 0, max: 100000, default: 500, required: false}
               - {label: 1 — слово после числа, name: hour_one, widget: string, required: false, hint: час}
               - {label: 2–4 — слово после числа, name: hour_few, widget: string, required: false, hint: часа}
               - {label: 5+ — слово после числа, name: hour_many, widget: string, required: false, hint: часов}
@@ -437,3 +479,19 @@ collections:
                   - {label: Размер, name: size, widget: select, required: false, options: [cover, contain, auto]}
                   - {label: Цвет большого круга, name: orb_color, widget: string, required: false}
                   - {label: Показывать большой круг, name: show_orb, widget: boolean, required: false, default: true}
+          - label: 18 · Галереи — внешний вид и скорость
+            name: gallery_settings
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - {label: Фото — колонок на компьютере, name: photo_columns, widget: number, value_type: int, min: 1, max: 5, default: 3, required: false}
+              - {label: Видео — колонок на компьютере, name: video_columns, widget: number, value_type: int, min: 1, max: 3, default: 2, required: false}
+              - {label: Рилсы — ширина карточки, name: reel_width, widget: number, value_type: int, min: 180, max: 500, default: 340, required: false}
+              - {label: Фото за одну загрузку, name: photo_page_size, widget: number, value_type: int, min: 0, max: 200, default: 0, required: false, hint: 0 — показать всё как раньше.}
+              - {label: Текст кнопки ещё, name: more_label, widget: string, default: Показать ещё, required: false}
+              - {label: Загружать плеер только после нажатия, name: click_to_play, widget: boolean, default: false, required: false}
+              - {label: Показывать названия под видео, name: show_video_captions, widget: boolean, default: false, required: false}
+              - {label: Показывать число роликов, name: show_video_counts, widget: boolean, default: true, required: false}
+              - {label: Название вкладки видео, name: video_label, widget: string, default: Видео, required: false}
+              - {label: Название вкладки рилсов, name: reel_label, widget: string, default: Рилсы, required: false}
