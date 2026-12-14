@@ -318,7 +318,7 @@ img{display:block;max-width:100%}
 .team-card-copy small{font-size:9px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#6a766f}
 .team-card-copy h3{margin:8px 0 0;font-size:42px;line-height:.95;letter-spacing:-.065em}
 .team-card-copy p{min-height:62px;margin:24px 0 21px;color:var(--muted);font-size:13px;line-height:1.6}
-.team-tags{display:flex;flex-wrap:wrap;gap:6px;padding-top:18px;border-top:1px solid var(--line)}
+.team-tags{display:none}
 .team-tags span{padding:8px 10px;border-radius:999px;background:#edf0e8;font-size:9px;font-weight:800;color:#526057}
 .team-swipe-hint{display:flex;align-items:center;gap:13px;margin-top:5px;font-size:9px;font-weight:900;letter-spacing:.14em;color:#738078;text-transform:uppercase}
 .team-swipe-hint i{display:block;position:relative;width:68px;height:1px;background:#aeb7b0}
