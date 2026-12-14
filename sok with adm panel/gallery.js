@@ -108,9 +108,7 @@
       else if (vk) { media = document.createElement('iframe'); media.src = vk; media.title = name; media.loading = 'lazy'; media.allowFullscreen = true; media.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock'; }
       else if (u.hostname === 'drive.google.com' && /^\/file\/d\/[\w-]+(?:\/view|\/preview)?\/?$/.test(u.pathname)) { const id = u.pathname.split('/')[3]; media = document.createElement('iframe'); media.src = 'https://drive.google.com/file/d/' + id + '/preview'; media.title = name; media.loading = 'lazy'; media.allowFullscreen = true; media.allow = 'autoplay; fullscreen; picture-in-picture'; }
       else { media = document.createElement('a'); media.className = 'gallery-video-link'; media.href = u.href; media.target = '_blank'; media.rel = 'noopener noreferrer'; media.textContent = 'Смотреть видео ↗'; }
-      const cap = document.createElement('figcaption'); cap.textContent = name;
-      if (vk) { const link = document.createElement('a'); link.className = 'gallery-video-source'; link.href = u.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = 'Смотреть в VK Видео ↗'; cap.append(link); }
-      figure.append(media,cap); grid.append(figure);
+      figure.append(media); grid.append(figure);
       });
     }
     showFormat(new URLSearchParams(location.search).get('format') === 'reels' ? 'reel' : 'video');
