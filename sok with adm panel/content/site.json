@@ -252,11 +252,13 @@
         },
         {
           "image": "/assets/uploads/8fkzmifanv853hrn__sx4zihzku_te3nuzcl21th1cve84glkyntnx1b-fngltplee1gnyx-ybtvzlco4rw5lbrk.jpg",
-          "alt": "Свадебная фотография"
+          "alt": "Свадебная фотография",
+          "enabled": false
         },
         {
           "image": "/assets/uploads/photo_2026-09-26_15-46-36-2-.jpg",
-          "alt": "Свадебная фотография"
+          "alt": "Свадебная фотография",
+          "enabled": false
         },
         {
           "image": "/assets/uploads/2026-11-07-dsc07965.webp",
