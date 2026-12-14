@@ -761,3 +761,7 @@ button,
 .team-card figure.unavailable{display:grid;place-items:center;background:linear-gradient(140deg,var(--forest-2),var(--forest-3));font:800 88px var(--font-heading);color:var(--lime)}
 .team-card figure.unavailable:after{display:none}
 @media(max-width:980px){.desktop-nav,.header-cta{display:none}.menu-toggle{display:flex;margin-left:auto}}
+
+/* Clean section headers and a logo-only loading curtain. */
+.eyebrow{display:none!important}
+#sokLoader .sok-loader-track,#sokLoader .sok-loader-status{display:none}
