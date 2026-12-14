@@ -331,17 +331,21 @@
     list.innerHTML = items.map((item, i) => `<li class="reveal"><span>${String(i+1).padStart(2,'0')}</span><div><strong>${esc(item.title)}</strong><p>${esc(item.description)}</p></div></li>`).join('');
   }
 
-  function buildPrices(items, section = {}) {
+  function buildPrices(items, section = {}, calculator = {}) {
     const cards = $('#priceCards');
     const switcher = $('#calcSwitch');
     items = enabledItems(items);
     const currency = section.currency || '₽';
     const unit = section.unit || 'час';
+    const discount = Math.max(0, Number(calculator.discount_per_hour ?? 500) || 0);
+    const threshold = Math.max(0, Number(calculator.discount_after_hours ?? 5) || 0);
+    const hasDiscount = calculator.enabled !== false && calculator.discount_enabled !== false && Number(calculator.max_hours ?? 10) > threshold;
+    const displayRate = item => item.from_price === true && hasDiscount ? Math.max(0, Number(item.rate || 0) - discount) : Number(item.rate || 0);
     if (cards) cards.innerHTML = items.map((item, i) => `<article class="price-card${item.featured ? ' featured' : ''} reveal">
       <div class="price-card-top"><span>${String(i+1).padStart(2,'0')} / ${esc(item.label || item.title)}</span>${item.pill ? `<span class="price-pill">${esc(item.pill)}</span>` : ''}</div>
       <h3>${esc(item.title)}</h3>
       <p>${esc(item.description)}</p>
-      <div class="price-value">${item.from_price === true ? '<small>от</small> ' : ''}${formatNumber(item.rate)} <small>${esc(currency)} / ${esc(unit)}</small></div>
+      <div class="price-value">${item.from_price === true ? '<small>от</small> ' : ''}${formatNumber(displayRate(item))} <small>${esc(currency)} / ${esc(unit)}</small></div>
       <a class="text-link" href="${esc(item.cta_href || '#contacts')}">${esc(item.cta || 'Обсудить')} </a>
     </article>`).join('');
     if (switcher) switcher.innerHTML = items.map((item, i) => `<button class="calc-plan${i === 0 ? ' active' : ''}" type="button" data-rate="${Number(item.rate || 0)}" data-plan="${esc(item.title)}" aria-pressed="${i === 0 ? 'true' : 'false'}">${esc(item.calculator_label || item.title)}</button>`).join('');
@@ -435,7 +439,7 @@
     buildPortfolio(data.portfolio || [], data.category_labels || {}, data.portfolio_section || {});
     buildTeam(data.team || []);
     buildProcess(data.process || []);
-    buildPrices(data.prices || [], data.prices_section || {});
+    buildPrices(data.prices || [], data.prices_section || {}, data.calculator || {});
     applyCalculator(data.calculator || {});
     buildContacts(data.contacts || {});
   }

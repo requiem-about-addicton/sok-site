@@ -1427,7 +1427,7 @@
   },
   "prices": [
     {
-      "rate": 1500,
+      "rate": 2000,
       "enabled": true,
       "featured": false,
       "cta": "Заказать съёмку",
@@ -1441,7 +1441,7 @@
       "from_price": true
     },
     {
-      "rate": 2000,
+      "rate": 2500,
       "enabled": true,
       "featured": true,
       "cta": "Заказать съёмку",
