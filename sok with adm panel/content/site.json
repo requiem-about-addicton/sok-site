@@ -1427,7 +1427,7 @@
   },
   "prices": [
     {
-      "rate": 2000,
+      "rate": 1500,
       "enabled": true,
       "featured": false,
       "cta": "Заказать съёмку",
@@ -1437,10 +1437,11 @@
       "pill": "от 1 часа",
       "cta_href": "#contacts",
       "description": "Работа профессионального фотографа на площадке.\n",
-      "key": "photo"
+      "key": "photo",
+      "from_price": true
     },
     {
-      "rate": 2500,
+      "rate": 2000,
       "enabled": true,
       "featured": true,
       "cta": "Заказать съёмку",
@@ -1450,10 +1451,11 @@
       "pill": "от 1 часа",
       "cta_href": "#contacts",
       "description": "Работа видеографа со стабилизатором\n",
-      "key": "video"
+      "key": "video",
+      "from_price": true
     },
     {
-      "rate": 5000,
+      "rate": 4500,
       "enabled": true,
       "featured": true,
       "cta": "Заказать комплект",
@@ -1463,7 +1465,8 @@
       "pill": "команда",
       "cta_href": "#contacts",
       "description": "Одновременная работа трех специалистов: фотографа, видеографа и рилсмейкера.\n",
-      "key": "combo"
+      "key": "combo",
+      "from_price": false
     }
   ],
   "calculator": {
@@ -1483,10 +1486,10 @@
     "title": "Сколько примерно?",
     "total_label": "Ориентировочно",
     "hour_many": "часов",
-    "description": "Выбери формат и длительность. Это ориентир по базовой ставке\n(на мероприятия дольше 5 часов - скидка)",
+    "description": "Выбери формат и длительность. Это ориентир по базовой ставке. При съёмке от 3 часов действует скидка.",
     "hour_few": "часа",
     "discount_enabled": true,
-    "discount_after_hours": 5,
+    "discount_after_hours": 2,
     "discount_per_hour": 500
   },
   "contacts": {

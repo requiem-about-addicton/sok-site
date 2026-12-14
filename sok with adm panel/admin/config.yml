@@ -407,6 +407,7 @@ collections:
               - {label: Название, name: title, widget: string, required: false}
               - {label: Описание, name: description, widget: text, required: false}
               - {label: Цена за единицу, name: rate, widget: number, required: false, value_type: int, min: 0}
+              - {label: Показывать «от» перед ценой, name: from_price, widget: boolean, default: false, required: false}
               - {label: Плашка справа, name: pill, widget: string, required: false}
               - {label: Выделить карточку, name: featured, widget: boolean, required: false, default: false}
               - {label: Текст кнопки, name: cta, widget: string, required: false}
@@ -427,7 +428,7 @@ collections:
               - {label: Максимум часов, name: max_hours, widget: number, required: false, value_type: int, min: 1, max: 100}
               - {label: Часов по умолчанию, name: default_hours, widget: number, required: false, value_type: int, min: 1, max: 100}
               - {label: Включить скидку за длительность, name: discount_enabled, widget: boolean, default: true, required: false}
-              - {label: Скидка после количества часов, name: discount_after_hours, widget: number, value_type: int, min: 0, max: 100, default: 5, required: false}
+              - {label: Скидка после количества часов, name: discount_after_hours, widget: number, value_type: int, min: 0, max: 100, default: 2, required: false}
               - {label: Скидка на каждый час, name: discount_per_hour, widget: number, value_type: int, min: 0, max: 100000, default: 500, required: false}
               - {label: 1 — слово после числа, name: hour_one, widget: string, required: false, hint: час}
               - {label: 2–4 — слово после числа, name: hour_few, widget: string, required: false, hint: часа}

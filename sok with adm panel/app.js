@@ -254,6 +254,20 @@
     setText('#calcLiveLabel', config.live_label || '');
     setText('#calcTitle', config.title || '');
     setText('#calcDescription', config.description || '');
+    const discountBadge = $('.duration-discount-badge');
+    if (discountBadge) {
+      const threshold = Math.max(0, Number(config.discount_after_hours ?? 5) || 0);
+      const discount = Math.max(0, Number(config.discount_per_hour ?? 500) || 0);
+      const minHours = Math.floor(threshold) + 1;
+      const currency = siteData?.prices_section?.currency || '₽';
+      const last = minHours % 10, lastTwo = minHours % 100;
+      const word = last === 1 && lastTwo !== 11 ? 'часа' : 'часов';
+      discountBadge.hidden = config.discount_enabled === false || discount <= 0;
+      discountBadge.style.display = discountBadge.hidden ? 'none' : '';
+      const amount = $('span', discountBadge), duration = $('small', discountBadge);
+      if (amount) amount.textContent = '−' + formatNumber(discount) + ' ' + currency + ' / час';
+      if (duration) duration.textContent = 'при съёмке от ' + minHours + ' ' + word;
+    }
     setText('#calcDurationLabel', config.duration_label || '');
     setText('#calcTotalLabel', config.total_label || '');
     setText('#calcCta', config.cta_label || '');
@@ -327,7 +341,7 @@
       <div class="price-card-top"><span>${String(i+1).padStart(2,'0')} / ${esc(item.label || item.title)}</span>${item.pill ? `<span class="price-pill">${esc(item.pill)}</span>` : ''}</div>
       <h3>${esc(item.title)}</h3>
       <p>${esc(item.description)}</p>
-      <div class="price-value">${formatNumber(item.rate)} <small>${esc(currency)} / ${esc(unit)}</small></div>
+      <div class="price-value">${item.from_price === true ? '<small>от</small> ' : ''}${formatNumber(item.rate)} <small>${esc(currency)} / ${esc(unit)}</small></div>
       <a class="text-link" href="${esc(item.cta_href || '#contacts')}">${esc(item.cta || 'Обсудить')} </a>
     </article>`).join('');
     if (switcher) switcher.innerHTML = items.map((item, i) => `<button class="calc-plan${i === 0 ? ' active' : ''}" type="button" data-rate="${Number(item.rate || 0)}" data-plan="${esc(item.title)}" aria-pressed="${i === 0 ? 'true' : 'false'}">${esc(item.calculator_label || item.title)}</button>`).join('');
