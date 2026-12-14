@@ -1492,16 +1492,6 @@
   "contacts": {
     "items": [
       {
-        "label": "Дмитрий",
-        "value": "+7 905 343-15-82",
-        "href": "tel:+79053431582"
-      },
-      {
-        "label": "Александр",
-        "value": "+7 967 795-03-52",
-        "href": "tel:+79677950352"
-      },
-      {
         "label": "E-mail",
         "value": "sok-media@outlook.com",
         "href": "mailto:sok-media@outlook.com"
@@ -1540,7 +1530,13 @@
     "footer_right": "Наверх ↑",
     "lead": "Можно сразу прислать дату, формат, референсы или ссылку на понравившуюся работу из портфолио",
     "line1": "Есть идея?",
-    "line2": "Давай снимать"
+    "line2": "Давай снимать",
+    "phone": {
+      "enabled": true,
+      "label": "Телефон",
+      "primary": "+7 905 343-15-82",
+      "reserve": "+7 919 977-97-04"
+    }
   },
   "gallery_settings": {
     "photo_columns": 3,

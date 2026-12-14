@@ -768,3 +768,19 @@ button,
 
 /* Preserve the paragraph break before equipment in team biographies. */
 .team-card-copy p{white-space:pre-line}
+
+/* Phone selection — native accessible modal. */
+.phone-dialog{width:min(440px,calc(100% - 32px));max-width:none;box-sizing:border-box;padding:24px;border:0;border-radius:var(--radius,24px);background:var(--paper);color:var(--ink);box-shadow:0 20px 70px #0004}
+.phone-dialog::backdrop{background:rgba(6,41,31,.7);backdrop-filter:blur(4px)}
+.phone-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.phone-dialog-head h2{margin:0;font:inherit;font-weight:850;font-size:clamp(20px,5vw,25px);letter-spacing:-.04em}
+.phone-dialog-close{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border:0;border-radius:50%;background:var(--cream);font:500 27px/1 system-ui;cursor:pointer}
+.phone-options{display:grid;gap:10px}
+.phone-option{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 18px;border:1px solid var(--line);border-radius:16px;background:var(--cream);text-decoration:none}
+.phone-option:first-child{background:var(--forest);color:#fff;border-color:transparent}
+.phone-option span{display:grid;gap:5px}
+.phone-option small{font-size:11px;font-weight:650;opacity:.72}
+.phone-option strong{font-size:clamp(16px,4.6vw,23px);font-weight:780;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.phone-option i{font-style:normal;font-size:22px}
+.phone-option:first-child i{color:var(--lime)}
+.phone-option:focus-visible,.phone-dialog-close:focus-visible{outline:2px solid var(--forest-2);outline-offset:3px}

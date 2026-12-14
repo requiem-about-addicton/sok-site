@@ -360,6 +360,10 @@
     if (current) current.textContent = items.length ? '01' : '00';
   }
 
+  function phoneHref(value) {
+    const number = String(value || '').trim().replace(/[\s()\-–—]/g, '');
+    return /^\+?\d{7,15}$/.test(number) ? 'tel:' + number : '';
+  }
   function buildContacts(c = {}) {
     setVisible('#contacts', c.enabled !== false);
     if ($('#contactsEyebrow')) $('#contactsEyebrow').innerHTML = `<span class="pulse-dot"></span> ${esc(c.eyebrow || '')}`;
@@ -369,7 +373,17 @@
     if (primary) { primary.href = c.primary_href || '#'; primary.innerHTML = `${esc(c.primary_label || '')}`; }
     const list = $('#contactList');
     if (list) {
-      const rows = (c.items || []).map(item => `<a href="${esc(item.href || '#')}"><span>${esc(item.label)}</span><strong>${esc(item.value)}</strong></a>`).join('');
+      const phone = c.phone || {};
+      const mainHref = phoneHref(phone.primary), reserveHref = phoneHref(phone.reserve);
+      const phoneOptions = [
+        {label:'Основной', value:phone.primary, href:mainHref},
+        {label:'Резервный', value:phone.reserve, href:reserveHref}
+      ].filter(item => item.href);
+      const options = $('#phoneOptions');
+      if (options) options.innerHTML = phoneOptions.map(item => `<a class="phone-option" href="${esc(item.href)}"><span><small>${esc(item.label)}</small><strong>${esc(item.value)}</strong></span><i aria-hidden="true">↗</i></a>`).join('');
+      const firstPhone = phoneOptions[0];
+      const phoneRow = phone.enabled !== false && firstPhone ? `<a href="${esc(firstPhone.href)}"${phoneOptions.length > 1 ? ' data-phone-choice aria-haspopup="dialog"' : ''}><span>${esc(phone.label || 'Телефон')}</span><strong>${esc(firstPhone.value)}</strong><i aria-hidden="true">↗</i></a>` : '';
+      const rows = phoneRow + (c.items || []).map(item => `<a href="${esc(item.href || '#')}"><span>${esc(item.label)}</span><strong>${esc(item.value)}</strong></a>`).join('');
       const copy = c.copy_email ? `<button type="button" class="copy-mail" data-copy="${esc(c.copy_email)}" data-success="${esc(c.copy_success_label || 'E-mail скопирован ✓')}"><span>${esc(c.copy_small_label || 'Быстро')}</span><strong>${esc(c.copy_label || 'Скопировать e-mail')}</strong><i>+</i></button>` : '';
       list.innerHTML = rows + copy;
     }
@@ -532,6 +546,24 @@
     calcPlans.forEach(btn => btn.addEventListener('click', () => { currentRate=Number(btn.dataset.rate||0); currentPlan=btn.dataset.plan||'Съёмка'; calcPlans.forEach(o=>{const on=o===btn;o.classList.toggle('active',on);o.setAttribute('aria-pressed',String(on));}); updateCalc(); }));
     hoursRange?.addEventListener('input', updateCalc); updateCalc();
 
+    const phoneDialog = $('#phoneDialog');
+    const phoneLink = $('[data-phone-choice]');
+    if (phoneDialog && phoneLink && typeof phoneDialog.showModal === 'function') {
+      phoneLink.addEventListener('click', event => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0) return;
+        try { phoneDialog.showModal(); event.preventDefault(); }
+        catch { /* Fall back to the primary tel: link. */ }
+      });
+      $('.phone-dialog-close', phoneDialog)?.addEventListener('click', () => phoneDialog.close());
+      phoneDialog.addEventListener('click', event => {
+        if (event.target === phoneDialog) {
+          const r = phoneDialog.getBoundingClientRect();
+          if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) phoneDialog.close();
+        }
+      });
+      phoneDialog.addEventListener('close', () => phoneLink.focus({preventScroll:true}));
+      $('.phone-option', phoneDialog).forEach(link => link.addEventListener('click', () => phoneDialog.close()));
+    }
     const copyButton = $('.copy-mail');
     copyButton?.addEventListener('click', async () => {
       const value=copyButton.dataset.copy||'';

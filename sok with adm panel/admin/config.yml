@@ -450,6 +450,16 @@ collections:
               - {label: Описание, name: lead, widget: text, required: false}
               - {label: Главная кнопка — текст, name: primary_label, widget: string, required: false}
               - {label: Главная кнопка — ссылка, name: primary_href, widget: string, required: false}
+              - label: Телефон — основной и резервный
+                name: phone
+                widget: object
+                required: false
+                collapsed: true
+                fields:
+                  - {label: Показывать телефон, name: enabled, widget: boolean, default: true, required: false}
+                  - {label: Подпись, name: label, widget: string, default: Телефон, required: false}
+                  - {label: Основной номер, name: primary, widget: string, required: false}
+                  - {label: Резервный номер, name: reserve, widget: string, required: false}
               - label: Контактные строки
                 name: items
                 widget: list

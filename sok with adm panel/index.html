@@ -422,8 +422,7 @@
         </div>
 
         <div class="contact-list reveal" id="contactList">
-          <a href="tel:+79053431582"><span>Дмитрий</span><strong>+7 905 343-15-82</strong><i>↗︎</i></a>
-          <a href="tel:+79677950352"><span>Александр</span><strong>+7 967 795-03-52</strong><i>↗︎</i></a>
+          <a href="tel:+79053431582" data-phone-choice aria-haspopup="dialog"><span>Телефон</span><strong>+7 905 343-15-82</strong><i aria-hidden="true">↗</i></a>
           <a href="mailto:illarik15@mail.ru"><span>E-mail</span><strong>illarik15@mail.ru</strong><i>↗︎</i></a>
           <button type="button" class="copy-mail" data-copy="illarik15@mail.ru"><span>Быстро</span><strong>Скопировать e-mail</strong><i>+</i></button>
         </div>
@@ -446,6 +445,16 @@
     <button class="lightbox-nav lightbox-next" type="button" aria-label="Следующая работа">→︎</button>
   </div>
 
+  <dialog id="phoneDialog" class="phone-dialog" aria-labelledby="phoneDialogTitle">
+    <div class="phone-dialog-head">
+      <h2 id="phoneDialogTitle">Выберите номер</h2>
+      <button class="phone-dialog-close" type="button" aria-label="Закрыть" autofocus>×</button>
+    </div>
+    <div id="phoneOptions" class="phone-options">
+      <a class="phone-option" href="tel:+79053431582"><span><small>Основной</small><strong>+7 905 343-15-82</strong></span><i aria-hidden="true">↗</i></a>
+      <a class="phone-option" href="tel:+79199779704"><span><small>Резервный</small><strong>+7 919 977-97-04</strong></span><i aria-hidden="true">↗</i></a>
+    </div>
+  </dialog>
   <script src="app.js" defer></script>
 </body>
 </html>
